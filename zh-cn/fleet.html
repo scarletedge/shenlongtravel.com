@@ -70,7 +70,7 @@
       <a href="coupon.html" class="nav-coupon"><span class="nav-main">优惠券查询</span></a>
     </nav>
     <div class="lang-switch"><a class="active">简</a><span>／</span><a href="../fleet.html">繁</a></div>
-    <div style="display:flex;align-items:center;gap:14px">
+    <div class="header-actions">
       <a href="#vehicle-section" class="cta-btn">立即查看车型与报价</a>
       <button class="menu-toggle" aria-label="打开菜单" aria-expanded="false">☰</button>
     </div>
@@ -304,6 +304,19 @@
       <div class="card"><h3>里程</h3><ul class="fee-list"><li>每次包车含 100 公里。</li><li>超出 100 公里的部分，每公里加收 50,000₫。</li></ul></div>
       <div class="card"><h3>超时费</h3><ul class="fee-list"><li>超出包车时数的部分，依车型及当日司机时薪计算。</li><li>越南法定假日的司机时薪与平日不同，假日超时费率会另外计算。</li><li>确切金额由客服在确认行程时一并告知，实际费用以客服确认为准。</li></ul></div>
     </div>
+    <div class="quote-ask" role="region" aria-labelledby="quote-ask-title">
+      <span class="eyebrow">真人免费咨询</span>
+      <h2 id="quote-ask-title">不确定选哪台车？发日期、人数与城市给我们</h2>
+      <p class="quote-ask-lead">无需先付费，由升龙越南本地自有团队（中／英／越）直接为您整理参考报价与安排。</p>
+      <div class="quote-ask-actions">
+        <a class="quote-ask-btn" target="_blank" rel="noopener" href="https://work.weixin.qq.com/kfid/kfcf51e145c6ff71335"><span class="quote-ask-logo is-wx"><img src="../images/icons/wechat.svg" alt="" width="18" height="18"></span>微信</a>
+        <a class="quote-ask-btn" target="_blank" rel="noopener" href="https://wa.me/85268746147?text=%E6%82%A8%E5%A5%BD%EF%BC%8C%E6%88%91%E5%9C%A8%E5%AE%98%E7%BD%91%E7%9C%8B%E5%88%B0%E8%B6%8A%E5%8D%97%E5%8C%85%E8%BD%A6%E6%9C%8D%E5%8A%A1%EF%BC%8C%E6%83%B3%E5%92%A8%E8%AF%A2%E6%8A%A5%E4%BB%B7%E3%80%82%E5%9F%8E%E5%B8%82%EF%BC%9A%20%EF%BC%8C%E6%97%A5%E6%9C%9F%EF%BC%9A%20%EF%BC%8C%E4%BA%BA%E6%95%B0%EF%BC%9A%20%E4%BA%BA%EF%BC%8C%E8%A1%8C%E6%9D%8E%E6%95%B0%EF%BC%9A%20"><span class="quote-ask-logo is-wa"><img src="../images/icons/whatsapp.svg" alt="" width="18" height="18"></span>WhatsApp</a>
+        <a class="quote-ask-btn" target="_blank" rel="noopener" href="https://zalo.me/84975898625"><span class="quote-ask-logo is-zalo"><img src="../images/icons/zalo.svg" alt="" width="18" height="18"></span>Zalo</a>
+        <a class="quote-ask-btn" target="_blank" rel="noopener" href="https://line.me/ti/p/tg6LUFsHGD"><span class="quote-ask-logo is-line"><img src="../images/icons/line.svg" alt="" width="18" height="18"></span>LINE</a>
+      </div>
+      <button type="button" class="quote-ask-copy" data-done="已复制！" data-template="您好，我在官网看到越南包车服务，想咨询报价。城市： ，日期： ，人数： 人，行李数： ">复制咨询模板（方便贴到微信／LINE／Zalo）</button>
+      <p class="quote-ask-mail">或来信 <a href="mailto:vietnam@shenlongtravel.com">vietnam@shenlongtravel.com</a></p>
+    </div>
   </div>
 </section>
 
@@ -447,6 +460,7 @@
 <script src="../js/firebase-config.js"></script>
 <script src="../js/member-auth.js"></script>
 <script src="../js/widget.js"></script>
+<script src="../js/quote-ask.js"></script>
 <script>
 (function () {
   // ===== 先選城市，再選車：選取城市（可取消）→ 寫入網址與 localStorage → 車型連結自動帶城市 =====
