@@ -187,6 +187,41 @@
       <p class="vehicle-rule-note">7人座及以下 4 小時起租，9人座、16人座與18人座 8 小時起租；24人座以上請私訊客服報價。</p>
       <p id="vehicle-city-hint" class="city-bar">尚未選擇城市也沒關係，送出需求時客服會直接確認調度地點。</p>
     </div>
+    <div class="pax-panel" id="pax-panel">
+      <div class="pax-panel-head">
+        <span class="eyebrow">Optional · 選擇人數</span>
+        <h3>依人數推薦車款</h3>
+        <p class="pax-lead">選填。告訴我們同行人數，會標出適合的車款並帶您看過去；其他車型全部保留，方便比較。</p>
+      </div>
+      <div class="pax-controls">
+        <div class="pax-stepper" role="group" aria-label="出行人數">
+          <button type="button" class="pax-step" data-pax-delta="-1" aria-label="減少一人">−</button>
+          <label class="pax-field">
+            <input type="number" id="pax-count" inputmode="numeric" min="1" max="199" step="1" placeholder="人數" autocomplete="off" aria-label="人數（選填）">
+            <span class="pax-unit" aria-hidden="true">人</span>
+          </label>
+          <button type="button" class="pax-step" data-pax-delta="1" aria-label="增加一人">＋</button>
+        </div>
+        <button type="button" class="pax-clear" id="pax-clear" hidden>清除篩選／重新選擇</button>
+      </div>
+      <div class="pax-presets" role="group" aria-label="快速選擇人數">
+        <button type="button" data-pax="1">1 人</button>
+        <button type="button" data-pax="4">4 人</button>
+        <button type="button" data-pax="6">6 人</button>
+        <button type="button" data-pax="8">8 人</button>
+        <button type="button" data-pax="12">12 人</button>
+        <button type="button" data-pax="18">18 人</button>
+        <button type="button" data-pax="24">24 人</button>
+        <button type="button" data-pax="33">33 人</button>
+        <button type="button" data-pax="40">40 人</button>
+        <button type="button" data-pax="50">50 人</button>
+      </div>
+      <p class="pax-summary" id="pax-summary" role="status" aria-live="polite" hidden></p>
+      <div class="pax-over" id="pax-over" role="status" aria-live="polite" hidden>
+        <p>超過 45 人建議拆車或客製調度，請點擊下方一鍵私訊聯繫客服為您安排</p>
+        <button type="button" class="pax-to-quote" id="pax-to-quote">前往頁底詢價區</button>
+      </div>
+    </div>
     <div class="vcard-grid">
       <a class="vcard" data-type="4seat" href="fleet-vehicle-detail.html?type=4seat">
         <div class="vcard-photo"><img src="images/fleet/v-4seat.jpg" alt="4人座"></div>
@@ -460,6 +495,7 @@
 <script src="js/member-auth.js"></script>
 <script src="js/widget.js"></script>
 <script src="js/quote-ask.js"></script>
+<script src="js/fleet-pax.js"></script>
 <script>
 (function () {
   // ===== 先選城市，再選車：選取城市（可取消）→ 寫入網址與 localStorage → 車型連結自動帶城市 =====
