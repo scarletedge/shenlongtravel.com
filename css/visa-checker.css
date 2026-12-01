@@ -1,0 +1,338 @@
+/* 簽證頁「3 秒資格與材料速查」。只服務 visa.html / zh-cn/visa.html，不改共用 style.css。
+   配色沿用官網米白、墨色與深金，淺底文字不用 --gold（對比不足）。 */
+
+section.visa-checker{
+  padding:56px 0 64px;
+  background:var(--paper-alt);
+}
+.visa-checker .wrap{min-width:0;max-width:var(--max)}
+.visa-checker h2{
+  font-size:clamp(26px,3vw,34px);
+  line-height:1.35;
+  margin:0 0 10px;
+  text-wrap:balance;
+  overflow-wrap:anywhere;
+}
+.vc-lead{
+  margin:0 0 22px;
+  max-width:40em;
+  color:var(--muted);
+  font-size:15.5px;
+  line-height:1.75;
+}
+
+.vc-questions{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:12px;
+  min-width:0;
+}
+.vc-q{
+  min-width:0;
+  min-inline-size:0;
+  max-width:100%;
+  margin:0;
+  padding:16px 14px 14px;
+  border:1px solid var(--line);
+  background:var(--paper);
+  border-top:3px solid var(--gold);
+}
+.vc-q legend{
+  padding:0 4px;
+  font-family:var(--font-serif),serif;
+  font-weight:700;
+  font-size:16.5px;
+  line-height:1.4;
+  color:var(--ink);
+}
+.vc-pills{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  min-width:0;
+}
+.vc-pill{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  min-height:48px;
+  margin:0;
+  padding:10px 12px;
+  border:1px solid var(--line-strong);
+  border-radius:var(--radius);
+  background:var(--paper);
+  color:var(--ink);
+  font:inherit;
+  font-size:15px;
+  line-height:1.45;
+  text-align:center;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  cursor:pointer;
+  transition:background .2s,border-color .2s,color .2s;
+}
+.vc-pill:hover{border-color:var(--accent)}
+.vc-pill[aria-pressed="true"]{
+  background:var(--ink);
+  border-color:var(--ink);
+  color:var(--paper);
+}
+.vc-pill[aria-pressed="true"]:hover{border-color:var(--ink)}
+
+.vc-result{
+  min-width:0;
+  margin-top:18px;
+}
+.vc-wait{
+  margin:0;
+  padding:18px 16px;
+  border:1px dashed rgba(129,100,48,.45);
+  background:var(--paper);
+  color:var(--muted);
+  font-size:15px;
+  line-height:1.7;
+}
+.vc-card{
+  min-width:0;
+  padding:22px 20px 18px;
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-top:3px solid var(--gold);
+}
+.vc-picks{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin:0;
+  padding:0;
+  list-style:none;
+}
+.vc-picks li{
+  max-width:100%;
+  margin:0;
+  padding:6px 10px;
+  background:var(--paper-alt);
+  border:1px solid var(--line);
+  font-size:13.5px;
+  line-height:1.5;
+  overflow-wrap:anywhere;
+}
+.vc-card h3{
+  margin:22px 0 8px;
+  font-family:var(--font-sans),sans-serif;
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.12em;
+  color:var(--gold-dark);
+}
+.vc-direction{
+  margin:0 0 8px;
+  font-family:var(--font-serif),serif;
+  font-weight:700;
+  font-size:clamp(22px,2.6vw,28px);
+  line-height:1.35;
+  overflow-wrap:anywhere;
+}
+.vc-scene,.vc-purpose,.vc-fine,.vc-also p{
+  margin:0 0 8px;
+  font-size:15px;
+  line-height:1.75;
+  overflow-wrap:anywhere;
+}
+.vc-purpose{color:var(--ink)}
+.vc-fine{color:var(--muted);font-size:13.5px}
+
+.vc-jumps,.vc-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  min-width:0;
+}
+.vc-jumps{margin:4px 0 2px}
+.vc-jump,.vc-btn,.vc-reset{
+  max-width:100%;
+  font:inherit;
+  cursor:pointer;
+  overflow-wrap:anywhere;
+  white-space:normal;
+  text-align:center;
+}
+.vc-jump{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:44px;
+  padding:8px 14px;
+  border:1px solid var(--line-strong);
+  border-radius:var(--radius);
+  background:var(--paper);
+  color:var(--ink);
+  font-size:14px;
+  line-height:1.4;
+  text-decoration:none;
+}
+.vc-jump:hover{border-color:var(--accent);color:var(--accent)}
+
+.vc-materials{
+  margin:0;
+  padding:0;
+  list-style:none;
+}
+.vc-check{
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  min-height:44px;
+  margin:0;
+  padding:8px 0;
+  border-bottom:1px solid var(--line);
+  cursor:pointer;
+  font-size:15px;
+  line-height:1.55;
+}
+.vc-check input{
+  -webkit-appearance:none;
+  appearance:none;
+  flex:0 0 22px;
+  width:22px;
+  height:22px;
+  margin:2px 0 0;
+  border:1.5px solid var(--gold-dark);
+  border-radius:2px;
+  background:var(--paper);
+  display:grid;
+  place-items:center;
+}
+.vc-check input:checked{
+  background:var(--gold-dark);
+  border-color:var(--gold-dark);
+}
+.vc-check input:checked::after{
+  content:"";
+  width:5px;
+  height:9px;
+  margin-top:-2px;
+  border:solid var(--paper);
+  border-width:0 2px 2px 0;
+  transform:rotate(45deg);
+}
+.vc-check span{min-width:0;overflow-wrap:anywhere}
+
+.vc-notes{
+  margin:0;
+  padding-left:1.15em;
+}
+.vc-notes li{
+  margin:0 0 6px;
+  padding:0;
+  line-height:1.7;
+  overflow-wrap:anywhere;
+}
+.vc-notes li::marker{color:var(--gold-dark)}
+
+.vc-also{
+  min-width:0;
+  margin-top:8px;
+  padding:14px 14px 12px;
+  background:var(--paper-alt);
+  border:1px solid var(--line);
+}
+.vc-also h3{margin-top:0}
+.vc-also .vc-direction{font-size:20px}
+
+.vc-message{
+  margin:0;
+  padding:14px 14px;
+  background:var(--paper-alt);
+  border:1px solid var(--line);
+  font-family:var(--font-sans),sans-serif;
+  font-size:14.5px;
+  line-height:1.7;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  word-break:break-word;
+}
+.vc-actions{margin-top:12px}
+.vc-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  flex:1 1 200px;
+  min-height:48px;
+  padding:10px 14px;
+  text-decoration:none;
+  line-height:1.35;
+}
+.vc-btn-solid{
+  background:var(--ink);
+  color:var(--paper);
+  border:1px solid var(--ink);
+  border-radius:var(--radius);
+  font-weight:600;
+  letter-spacing:.04em;
+}
+.vc-btn-solid:hover{background:var(--gold-dark);border-color:var(--gold-dark);color:var(--paper)}
+.vc-wa-logo{
+  width:26px;
+  height:26px;
+  border-radius:6px;
+  background:#25D366;
+  display:grid;
+  place-items:center;
+  flex:0 0 26px;
+}
+.vc-wa-logo img{width:16px;height:16px;max-width:none;display:block}
+.vc-btn-copy{
+  background:transparent;
+  color:var(--gold-dark);
+  border:1px dashed rgba(129,100,48,.55);
+  border-radius:12px;
+}
+.vc-btn-copy:hover{background:rgba(185,143,69,.14)}
+.vc-btn-copy.is-done{
+  border-style:solid;
+  border-color:var(--gold-dark);
+  background:var(--ink);
+  color:var(--paper);
+}
+.vc-mail{
+  margin:12px 0 0;
+  font-size:13.5px;
+  line-height:1.6;
+  color:var(--muted);
+  overflow-wrap:anywhere;
+}
+.vc-mail a{color:var(--accent);border-bottom:1px solid var(--accent)}
+.vc-reset{
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  margin-top:8px;
+  padding:6px 0;
+  border:0;
+  background:none;
+  color:var(--muted);
+  font-size:13.5px;
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+.vc-reset:hover{color:var(--accent)}
+
+#visa-evisa,#visa-paper,#visa-approval,#visa-calc,#visa-compare,#price-list{
+  scroll-margin-top:96px;
+}
+.vc-landed{outline:2px solid var(--gold-dark);outline-offset:4px}
+
+@media(min-width:900px){
+  .vc-questions{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+}
+@media(max-width:700px){
+  section.visa-checker{padding:36px 0 42px}
+  .vc-card{padding:18px 14px 14px}
+  .vc-actions .vc-btn{flex-basis:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  .vc-pill,.vc-btn,.vc-jump{transition:none}
+}
