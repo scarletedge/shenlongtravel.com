@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin/
 
-Sitemap: https://www.shenlongtravel.com/sitemap.xml
+Sitemap: https://shenlongtravel.com/sitemap.xml
