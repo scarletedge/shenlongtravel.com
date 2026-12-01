@@ -1128,6 +1128,7 @@ button.city-card-v2{font:inherit;background:none;appearance:none;-webkit-appeara
 }
 .pax-to-quote:hover{background:var(--accent-deep);border-color:var(--accent-deep)}
 .vcard{position:relative}
+.vcard.is-pax-hidden{display:none !important}
 .vcard.is-pax-rec,
 .vcard.is-pax-rec:hover{
   border-color:var(--gold-dark);

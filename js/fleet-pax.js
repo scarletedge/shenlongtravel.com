@@ -1,4 +1,4 @@
-/* 包車列表：依人數推薦車款。不隱藏其他車型，只標徽章並捲到第一張推薦。 */
+/* 包車列表：依人數只顯示推薦車款。清除或清空人數後恢復全部車型。 */
 (function () {
   var panel = document.getElementById('pax-panel');
   if (!panel) return;
@@ -82,6 +82,17 @@
     }
   }
 
+  /* seats 為 null 時顯示全部；空陣列則全部隱藏。 */
+  function showOnly(seats) {
+    var list = cards();
+    for (var i = 0; i < list.length; i++) {
+      var keep = seats == null || seats.indexOf(seatOf(list[i])) !== -1;
+      list[i].classList.toggle('is-pax-hidden', !keep);
+      if (keep) list[i].removeAttribute('hidden');
+      else list[i].setAttribute('hidden', '');
+    }
+  }
+
   function mark(card, role, label) {
     if (!card) return;
     card.classList.add('is-pax-rec');
@@ -106,14 +117,6 @@
     window.scrollTo({ top: top, behavior: reduce ? 'auto' : 'smooth' });
   }
 
-  function revealIfNeeded(el) {
-    if (!el) return;
-    var rect = el.getBoundingClientRect();
-    var topLimit = headerOffset();
-    if (rect.top >= topLimit && rect.bottom <= window.innerHeight - 12) return;
-    scrollToEl(el);
-  }
-
   function syncPresets(n) {
     for (var i = 0; i < presets.length; i++) {
       var value = parseInt(presets[i].getAttribute('data-pax'), 10);
@@ -126,20 +129,24 @@
     syncPresets(n);
     if (clearBtn) clearBtn.hidden = n == null;
     if (n == null) {
+      showOnly(null);
       if (summary) { summary.hidden = true; summary.textContent = ''; }
       if (over) over.hidden = true;
       return null;
     }
     if (n > 44) {
+      showOnly([]);
       if (summary) { summary.hidden = true; summary.textContent = ''; }
       if (over) over.hidden = false;
-      if (scrollNow) revealIfNeeded(over);
+      if (scrollNow) scrollToEl(over || document.getElementById('vehicle-section'));
       return null;
     }
     if (over) over.hidden = true;
     var plainSeat = smallestSeat('plain', n);
     var bagSeat = smallestSeat('bag', n);
     if (!plainSeat || !bagSeat || !summary) return null;
+    var shown = plainSeat === bagSeat ? [plainSeat] : [plainSeat, bagSeat];
+    showOnly(shown);
     var primary = cardBySeat(plainSeat);
     if (plainSeat === bagSeat) {
       mark(primary, 'both', copy.sameBadge);
@@ -150,7 +157,10 @@
       summary.textContent = copy.pair(n, seatName(plainSeat), seatName(bagSeat));
     }
     summary.hidden = false;
-    if (scrollNow && primary) scrollToEl(primary);
+    if (scrollNow) {
+      var grid = document.querySelector('#vehicle-section .vcard-grid');
+      scrollToEl(grid || document.getElementById('vehicle-section') || primary);
+    }
     return primary;
   }
 
