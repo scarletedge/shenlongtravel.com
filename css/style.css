@@ -1132,7 +1132,7 @@ button.city-card-v2{font:inherit;background:none;appearance:none;-webkit-appeara
   max-width:calc(100% - 24px);
   background:#F6E7C1;color:#3A2A12;border:1px solid var(--gold-dark);
   border-radius:999px;padding:5px 10px;
-  font-size:12.5px;font-weight:700;letter-spacing:.06em;line-height:1.35;
+  font-size:12.5px;font-weight:700;letter-spacing:.02em;line-height:1.35;white-space:nowrap;
   box-shadow:0 4px 12px rgba(33,28,21,.12);
 }
 .pax-badge.is-bag{background:#FFFDF8;color:#5C4318}

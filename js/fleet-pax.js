@@ -12,32 +12,31 @@
   var steps = panel.querySelectorAll('.pax-step[data-pax-delta]');
   var hans = (document.documentElement.lang || '').toLowerCase().indexOf('hans') !== -1;
   var copy = hans ? {
-    only: function (n, name) { return n + ' 人出行，推荐 ' + name + '，其余车型仍可比较。'; },
-    both: function (n, a, b) { return n + ' 人出行：无行李推荐 ' + a + '，有行李推荐 ' + b + '。其余车型仍可比较。'; },
+    same: function (n, name) { return n + ' 人推荐：' + name + '（无行李／有行李皆适合）。'; },
+    pair: function (n, a, b) { return n + ' 人推荐：' + a + '（无行李）、' + b + '（有行李）。'; },
     plain: '无行李推荐',
     bag: '有行李推荐',
-    solo: '推荐车款'
+    sameBadge: '无行李／有行李皆适合'
   } : {
-    only: function (n, name) { return n + ' 人出行，推薦 ' + name + '，其餘車型仍可比較。'; },
-    both: function (n, a, b) { return n + ' 人出行：無行李推薦 ' + a + '，有行李推薦 ' + b + '。其餘車型仍可比較。'; },
+    same: function (n, name) { return n + ' 人推薦：' + name + '（無行李／有行李皆適合）。'; },
+    pair: function (n, a, b) { return n + ' 人推薦：' + a + '（無行李）、' + b + '（有行李）。'; },
     plain: '無行李推薦',
     bag: '有行李推薦',
-    solo: '推薦車款'
+    sameBadge: '無行李／有行李皆適合'
   };
 
-  /* [最少人數, 最多人數, 無行李座位數, 有行李座位數]；有行李為 0 代表只推一款。 */
-  var BANDS = [
-    [1, 1, 4, 0],
-    [2, 4, 4, 5],
-    [5, 5, 5, 7],
-    [6, 7, 7, 9],
-    [8, 9, 9, 16],
-    [10, 16, 16, 18],
-    [17, 18, 18, 24],
-    [19, 24, 24, 29],
-    [25, 29, 29, 33],
-    [30, 33, 33, 45],
-    [34, 45, 45, 0]
+  /* 實際載客上限（不含司機）：[座位數, 無行李上限, 有行李上限]。取最小且上限 >= 人數的車款。 */
+  var CARS = [
+    [4, 3, 2],
+    [5, 4, 3],
+    [7, 6, 5],
+    [9, 8, 8],
+    [16, 15, 12],
+    [18, 17, 15],
+    [24, 23, 20],
+    [29, 28, 26],
+    [33, 32, 32],
+    [45, 44, 44]
   ];
 
   function parseCount(raw) {
@@ -65,11 +64,12 @@
     return null;
   }
 
-  function bandFor(n) {
-    for (var i = 0; i < BANDS.length; i++) {
-      if (n >= BANDS[i][0] && n <= BANDS[i][1]) return BANDS[i];
+  function smallestSeat(kind, n) {
+    var col = kind === 'bag' ? 2 : 1;
+    for (var i = 0; i < CARS.length; i++) {
+      if (CARS[i][col] >= n) return CARS[i][0];
     }
-    return null;
+    return 0;
   }
 
   function clearMarks() {
@@ -130,24 +130,24 @@
       if (over) over.hidden = true;
       return null;
     }
-    if (n > 45) {
+    if (n > 44) {
       if (summary) { summary.hidden = true; summary.textContent = ''; }
       if (over) over.hidden = false;
       if (scrollNow) revealIfNeeded(over);
       return null;
     }
     if (over) over.hidden = true;
-    var band = bandFor(n);
-    if (!band || !summary) return null;
-    var primary = cardBySeat(band[2]);
-    var second = band[3] ? cardBySeat(band[3]) : null;
-    if (second) {
-      mark(primary, 'plain', copy.plain);
-      mark(second, 'bag', copy.bag);
-      summary.textContent = copy.both(n, seatName(band[2]), seatName(band[3]));
+    var plainSeat = smallestSeat('plain', n);
+    var bagSeat = smallestSeat('bag', n);
+    if (!plainSeat || !bagSeat || !summary) return null;
+    var primary = cardBySeat(plainSeat);
+    if (plainSeat === bagSeat) {
+      mark(primary, 'both', copy.sameBadge);
+      summary.textContent = copy.same(n, seatName(plainSeat));
     } else {
-      mark(primary, 'only', copy.solo);
-      summary.textContent = copy.only(n, seatName(band[2]));
+      mark(primary, 'plain', copy.plain);
+      mark(cardBySeat(bagSeat), 'bag', copy.bag);
+      summary.textContent = copy.pair(n, seatName(plainSeat), seatName(bagSeat));
     }
     summary.hidden = false;
     if (scrollNow && primary) scrollToEl(primary);
