@@ -1,0 +1,264 @@
+/* 實走案例總覽。只服務 cases.html，共用導覽、頁尾與詢價區塊仍走 style.css。 */
+
+.cases-hero.hero{padding:72px 0 56px}
+.cases-hero .lead{margin-bottom:0}
+
+.cases-board{padding:48px 0 72px}
+.cases-filters{
+  display:grid;
+  gap:22px;
+  margin-bottom:28px;
+  padding-bottom:28px;
+  border-bottom:1px solid var(--line);
+}
+.cases-filter{
+  border:0;
+  margin:0;
+  padding:0;
+  min-width:0;
+}
+.cases-filter legend{
+  font-family:var(--font-serif),serif;
+  font-size:14px;
+  letter-spacing:.12em;
+  color:var(--gold-dark);
+  margin-bottom:10px;
+  padding:0;
+}
+.cases-pills{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.cases-pill{
+  appearance:none;
+  border:1px solid var(--line-strong);
+  background:transparent;
+  color:var(--ink);
+  font-family:inherit;
+  font-size:14.5px;
+  line-height:1.4;
+  letter-spacing:.04em;
+  padding:8px 16px;
+  border-radius:999px;
+  cursor:pointer;
+}
+.cases-pill:hover{border-color:var(--gold-dark);color:var(--gold-dark)}
+.cases-pill.is-active,
+.cases-pill.is-active:hover{
+  background:var(--ink);
+  border-color:var(--ink);
+  color:var(--paper);
+}
+.cases-note{
+  margin:22px 0 0;
+  color:var(--muted);
+  font-size:14px;
+}
+
+.cases-count{
+  margin:0 0 18px;
+  font-size:13.5px;
+  letter-spacing:.08em;
+  color:var(--gold-dark);
+}
+
+.cases-grid{
+  display:grid;
+  gap:22px;
+}
+.case-card{min-width:0}
+.case-card-link{
+  display:grid;
+  grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);
+  min-width:0;
+  background:#FFFDF8;
+  border:1px solid rgba(33,28,21,.12);
+  border-top:2px solid var(--gold);
+  box-shadow:0 12px 28px rgba(33,28,21,.06);
+  color:inherit;
+}
+.case-card-link:hover{border-color:var(--gold-dark)}
+.case-card-link:hover .case-card-go{color:var(--accent)}
+.case-card-cover{
+  position:relative;
+  margin:0;
+  overflow:hidden;
+  background:var(--ink);
+  min-height:240px;
+}
+.case-card-photo{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+}
+.case-card-cover .case-card-watermark{
+  position:absolute;
+  right:6%;
+  bottom:8%;
+  width:28%;
+  max-width:148px;
+  height:auto;
+  object-fit:contain;
+  opacity:.92;
+  pointer-events:none;
+  filter:drop-shadow(0 6px 16px rgba(0,0,0,.28));
+}
+.case-card-body{
+  min-width:0;
+  padding:26px 26px 22px;
+}
+.case-card-kicker{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px 0;
+  margin:0 0 12px;
+  color:var(--gold-dark);
+  font-size:13px;
+  letter-spacing:.08em;
+}
+.case-card-kicker span:not(:last-child)::after{
+  content:"·";
+  margin:0 8px;
+  color:var(--gold);
+}
+.case-card-body h2{
+  font-size:clamp(22px,2.4vw,30px);
+  line-height:1.35;
+  margin:0 0 14px;
+}
+.case-card-facts{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px 14px;
+  margin:0 0 8px;
+  font-size:14.5px;
+}
+.case-card-facts i{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-weight:500;
+  font-size:18px;
+  letter-spacing:.12em;
+  color:var(--gold-dark);
+}
+.case-card-facts span{
+  position:relative;
+}
+.case-card-facts span + span::before{
+  content:"";
+  display:inline-block;
+  width:1px;
+  height:12px;
+  margin-right:14px;
+  background:var(--line-strong);
+  vertical-align:-1px;
+}
+.case-card-vehicle-note,
+.case-card-summary{
+  margin:0;
+  color:var(--muted);
+  font-size:15px;
+  line-height:1.75;
+}
+.case-card-summary{margin-top:12px}
+.case-card-tags{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin:16px 0 0;
+}
+.case-card-tags li{
+  border:1px solid var(--line-strong);
+  padding:4px 10px;
+  font-size:13px;
+  letter-spacing:.04em;
+  line-height:1.5;
+  color:var(--ink);
+}
+.case-card-go{
+  display:inline-block;
+  margin-top:18px;
+  color:var(--accent);
+  letter-spacing:.06em;
+  font-size:14.5px;
+}
+
+.cases-empty{
+  max-width:720px;
+  padding:36px 32px 30px;
+  background:var(--paper-alt);
+  border:1px solid var(--line);
+  border-top:2px solid var(--gold);
+  text-align:center;
+}
+.cases-empty[hidden]{display:none}
+.cases-empty-kicker{
+  display:block;
+  margin-bottom:12px;
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--gold-dark);
+  font-size:14px;
+}
+.cases-empty p{
+  margin:0 auto;
+  max-width:38em;
+  color:var(--ink);
+  font-family:var(--font-serif),serif;
+  font-size:clamp(18px,2.2vw,22px);
+  line-height:1.7;
+}
+.cases-empty-actions{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:12px;
+  margin-top:24px;
+}
+
+.cases-routes{
+  margin:28px 0 0;
+  color:var(--muted);
+  font-size:15px;
+}
+.cases-routes a{
+  color:var(--accent);
+  border-bottom:1px solid var(--accent);
+}
+
+.cases-quote{padding:0 0 88px}
+.cases-quote .quote-ask{margin-top:0}
+
+@media (max-width:860px){
+  body.cases-page .nav{gap:8px}
+  body.cases-page .logo,
+  body.cases-page .logo-text{min-width:0}
+  body.cases-page .logo-name{letter-spacing:.04em}
+  body.cases-page .logo-sub{
+    letter-spacing:.12em;
+    white-space:nowrap;
+  }
+  body.cases-page .cta-btn{padding:8px 10px;font-size:13px}
+}
+
+@media (max-width:720px){
+  .cases-hero.hero{padding:48px 0 36px}
+  .cases-board{padding:32px 0 48px}
+  .cases-quote{padding-bottom:56px}
+  .case-card-link{grid-template-columns:1fr}
+  .case-card-cover{min-height:0;aspect-ratio:900/474}
+  .case-card-body{padding:20px 18px 18px}
+  .cases-empty{padding:28px 18px 22px}
+  .cases-empty-actions .btn-solid,
+  .cases-empty-actions .btn-ghost{
+    width:100%;
+    text-align:center;
+  }
+}

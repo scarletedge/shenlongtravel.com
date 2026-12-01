@@ -1,0 +1,54 @@
+[
+  {
+    "id": "hcm-7-2026-11",
+    "city": "hcmc",
+    "cityLabel": {
+      "zh-Hant": "胡志明市",
+      "zh-Hans": "胡志明市"
+    },
+    "type": "custom",
+    "typeLabel": {
+      "zh-Hant": "定制旅遊",
+      "zh-Hans": "定制旅游"
+    },
+    "yearMonth": "2026-11",
+    "yearMonthLabel": {
+      "zh-Hant": "2026年11月",
+      "zh-Hans": "2026年11月"
+    },
+    "daysCode": "5D4N",
+    "daysLabel": {
+      "zh-Hant": "5天4夜",
+      "zh-Hans": "5天4夜"
+    },
+    "title": {
+      "zh-Hant": "胡志明市五日四夜｜七人小團實走案例",
+      "zh-Hans": "胡志明市五日四夜｜七人小团实走案例"
+    },
+    "summary": {
+      "zh-Hant": "升龍旅行社接待七位貴賓，完成胡志明市五日四夜行程。以胡志明市為據點，並前往古芝、西寧黑婆山與湄公河三角洲（檳椥），乘坐 9 人座 Limousine 空調專車，含機場接送。",
+      "zh-Hans": "升龙旅行社接待七位贵宾，完成胡志明市五日四夜行程。以胡志明市为据点，并前往古芝、西宁黑婆山与湄公河三角洲（槟椥），乘坐 9 人座 Limousine 空调专车，含机场接送。"
+    },
+    "vehicle": {
+      "zh-Hant": "9 人座 Limousine",
+      "zh-Hans": "9 人座 Limousine"
+    },
+    "vehicleNote": {
+      "zh-Hant": "空調專車，含機場接送",
+      "zh-Hans": "空调专车，含机场接送"
+    },
+    "tags": {
+      "zh-Hant": ["獨立宮", "新定教堂", "西貢河遊船", "古芝地道", "西寧黑婆山", "湄公河手搖船"],
+      "zh-Hans": ["独立宫", "新定教堂", "西贡河游船", "古芝地道", "西宁黑婆山", "湄公河手摇船"]
+    },
+    "cover": "images/cities/hcmc.jpg",
+    "coverWidth": 900,
+    "coverHeight": 474,
+    "coverAlt": {
+      "zh-Hant": "胡志明市",
+      "zh-Hans": "胡志明市"
+    },
+    "watermark": "images/logo-watermark.png",
+    "href": "case-hcm-7-2026-11.html"
+  }
+]
