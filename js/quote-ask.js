@@ -55,3 +55,29 @@
     if (fallbackCopy(text)) flash();
   });
 })();
+
+/* 詢價卡底部的低調入口。各頁 HTML 不改，避免和頁尾同步衝突。 */
+(function () {
+  var cards = document.querySelectorAll('.quote-ask');
+  if (!cards.length) return;
+  var hans = (document.documentElement.lang || '').toLowerCase().indexOf('hans') !== -1;
+  var label = hans
+    ? '需要一次询问多项服务？前往【快速组询价单】'
+    : '需要一次詢問多項服務？前往【快速組詢價單】';
+  if (!document.getElementById('quote-ask-more-style')) {
+    var style = document.createElement('style');
+    style.id = 'quote-ask-more-style';
+    style.textContent = '.quote-ask-more{margin:12px 0 0;font-size:12.5px;line-height:1.65}.quote-ask-more a{color:var(--muted);border-bottom:1px solid rgba(107,98,85,.45)}.quote-ask-more a:hover{color:var(--gold-dark);border-bottom-color:var(--gold-dark)}';
+    document.head.appendChild(style);
+  }
+  for (var i = 0; i < cards.length; i++) {
+    if (cards[i].querySelector('.quote-ask-more')) continue;
+    var p = document.createElement('p');
+    p.className = 'quote-ask-more';
+    var a = document.createElement('a');
+    a.href = 'inquiry.html';
+    a.textContent = label;
+    p.appendChild(a);
+    cards[i].appendChild(p);
+  }
+})();
