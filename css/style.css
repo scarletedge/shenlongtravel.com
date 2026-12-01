@@ -2072,3 +2072,43 @@ a.member-center-card:hover{border-color:var(--gold-dark);box-shadow:0 8px 22px r
   .quote-ask-btn{min-height:48px;padding:8px 8px;font-size:14.5px}
   .quote-ask-copy{display:flex;width:100%;border-radius:12px;padding:12px 14px}
 }
+
+/* ===== 折疊 FAQ（簽證頁、包車頁）。原生 details，不另掛腳本，避免干擾速查與人數篩選 ===== */
+.faq-block{margin-top:40px;min-width:0}
+.faq-block .sec-head{margin-bottom:22px}
+.faq-list{display:flex;flex-direction:column;gap:10px;min-width:0;margin:0;padding:0}
+.faq-item{
+  min-width:0;
+  background:#FFFDF8;
+  border:1px solid var(--line-strong);
+  border-left:3px solid var(--gold-dark);
+  border-radius:var(--radius);
+}
+.faq-item[open]{background:var(--paper);box-shadow:0 8px 20px rgba(33,28,21,.06)}
+.faq-item summary{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  min-height:52px;padding:14px 16px;cursor:pointer;list-style:none;
+  font-family:var(--font-serif),serif;font-weight:700;font-size:16.5px;line-height:1.45;color:var(--ink);
+}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::marker{content:""}
+.faq-item summary > span{min-width:0;flex:1 1 auto;overflow-wrap:anywhere}
+.faq-item summary::after{
+  content:"";flex:0 0 auto;width:9px;height:9px;margin-right:4px;
+  border-right:2px solid var(--gold-dark);border-bottom:2px solid var(--gold-dark);
+  transform:translateY(-2px) rotate(45deg);transition:transform .2s;
+}
+.faq-item[open] summary::after{transform:translateY(2px) rotate(225deg)}
+.faq-item summary:hover{background:rgba(185,143,69,.1)}
+.faq-answer{
+  padding:0 16px 16px;
+  color:var(--ink);
+  font-family:var(--font-sans),sans-serif;
+  font-size:15px;font-weight:400;line-height:1.8;
+}
+.faq-answer p{margin:0;overflow-wrap:anywhere}
+@media(max-width:560px){
+  .faq-block{margin-top:28px}
+  .faq-item summary{font-size:15.5px;padding:13px 12px}
+  .faq-answer{padding:0 12px 14px;font-size:14.5px}
+}
