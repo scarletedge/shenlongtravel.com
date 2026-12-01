@@ -1061,6 +1061,92 @@ button.city-card-v2{font:inherit;background:none;appearance:none;-webkit-appeara
 .fee-list li::before{content:"・";color:var(--accent-deep);font-weight:700}
 .fee-info .card{background:var(--paper)}
 
+/* ===== 包車列表：依人數推薦車款（不隱藏其他車型） ===== */
+#vehicle-section .sec-head{margin-bottom:22px}
+.pax-panel{
+  max-width:100%;
+  margin:0 0 28px;
+  padding:20px 22px 18px;
+  background:var(--paper);
+  border:1px solid var(--line-strong);
+  border-left:3px solid var(--gold-dark);
+  border-radius:var(--radius);
+}
+.pax-panel .eyebrow{color:var(--gold-dark);letter-spacing:.16em;margin-bottom:8px}
+.pax-panel h3{font-size:clamp(20px,2.4vw,26px);line-height:1.35;margin-bottom:6px}
+.pax-lead{font-size:14.5px;line-height:1.75;color:var(--muted);max-width:46em}
+.pax-controls{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin-top:16px}
+.pax-stepper{
+  display:inline-flex;align-items:stretch;flex:0 0 auto;
+  background:#FFFDF8;border:1px solid var(--line-strong);border-radius:var(--radius);
+}
+.pax-step{
+  width:44px;min-height:44px;border:0;background:transparent;color:var(--ink);
+  font-family:inherit;font-size:22px;line-height:1;cursor:pointer;padding:0;
+}
+.pax-step:hover{background:var(--paper-alt);color:var(--accent-deep)}
+.pax-field{display:flex;align-items:center;gap:4px;padding:0 10px;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.pax-field input{
+  width:3.4em;border:0;background:transparent;color:var(--ink);
+  font-family:inherit;font-size:18px;font-weight:700;text-align:center;padding:8px 0;
+  -moz-appearance:textfield;appearance:textfield;
+}
+.pax-field input::-webkit-outer-spin-button,
+.pax-field input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.pax-field input::placeholder{color:var(--muted);font-weight:500;font-size:15px}
+.pax-field input:focus{outline:none}
+.pax-stepper:focus-within{box-shadow:0 0 0 3px rgba(199,160,89,.28)}
+.pax-unit{font-size:14px;color:var(--muted)}
+.pax-clear{
+  margin-left:auto;border:0;border-bottom:1px solid var(--accent-deep);background:none;
+  color:var(--accent-deep);font-family:inherit;font-size:13.5px;line-height:1.4;
+  padding:4px 0;cursor:pointer;white-space:nowrap;
+}
+.pax-clear[hidden]{display:none}
+.pax-presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;min-width:0}
+.pax-presets button{
+  font-family:inherit;font-size:13.5px;line-height:1.3;color:var(--ink);
+  background:#FFFDF8;border:1px solid var(--line-strong);border-radius:999px;
+  padding:7px 12px;min-height:36px;cursor:pointer;white-space:nowrap;
+}
+.pax-presets button:hover{border-color:var(--gold-dark)}
+.pax-presets button[aria-pressed="true"]{
+  border-color:var(--gold-dark);background:#F6EBD2;box-shadow:inset 0 0 0 1px var(--gold-dark);font-weight:700;
+}
+.pax-summary,.pax-over{
+  margin-top:14px;padding:12px 14px;
+  background:rgba(185,143,69,.14);border:1px solid var(--gold-dark);border-radius:var(--radius);
+  color:var(--ink);font-size:15px;line-height:1.7;
+}
+.pax-summary[hidden],.pax-over[hidden]{display:none}
+.pax-over p{margin:0}
+.pax-to-quote{
+  display:inline-flex;align-items:center;margin-top:12px;
+  font-family:inherit;font-size:14px;font-weight:700;letter-spacing:.04em;
+  color:var(--paper);background:var(--ink);border:1px solid var(--ink);border-radius:var(--radius);
+  padding:10px 16px;min-height:44px;cursor:pointer;
+}
+.pax-to-quote:hover{background:var(--accent-deep);border-color:var(--accent-deep)}
+.vcard{position:relative}
+.vcard.is-pax-rec,
+.vcard.is-pax-rec:hover{
+  border-color:var(--gold-dark);
+  box-shadow:inset 0 0 0 1px var(--gold-dark),0 12px 28px rgba(129,100,48,.2);
+}
+.pax-badge{
+  position:absolute;top:12px;left:12px;z-index:2;pointer-events:none;
+  max-width:calc(100% - 24px);
+  background:#F6E7C1;color:#3A2A12;border:1px solid var(--gold-dark);
+  border-radius:999px;padding:5px 10px;
+  font-size:12.5px;font-weight:700;letter-spacing:.02em;line-height:1.35;white-space:nowrap;
+  box-shadow:0 4px 12px rgba(33,28,21,.12);
+}
+.pax-badge.is-bag{background:#FFFDF8;color:#5C4318}
+@media (max-width:560px){
+  .pax-panel{padding:16px 14px 14px}
+  .pax-clear{margin-left:0}
+}
+
 /* ===== 右下角聯絡浮窗：聯絡管道卡片（.sl-contact-*） ===== */
 .contact-panel.sl-contact-panel{
   width:360px;max-width:calc(100vw - 32px);box-sizing:border-box;
