@@ -91,6 +91,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@400;500;700&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/style.css">
 <style>:root{--font-serif:'Noto Serif SC';--font-sans:'Noto Sans SC'}</style>
+<link rel="stylesheet" href="../css/visa-checker.css">
 </head>
 <!-- 签证卡片小标题：visa-labels-bc 胶囊＋图标（默认） / visa-labels-a 圆点 / visa-labels-b 胶囊 / visa-labels-c 线条图标 -->
 <body class="visa-labels-bc">
@@ -149,6 +150,41 @@
   </div>
 </div>
 
+<section class="visa-checker" id="visa-checker" data-assets="../images" aria-labelledby="visa-checker-title">
+  <div class="wrap">
+    <span class="eyebrow">02 · Quick Check</span>
+    <h2 id="visa-checker-title">3 秒签证资格与材料速查</h2>
+    <p class="vc-lead">点三下就好，不用打字。结果只整理这一页已经写明的签证种类、适用情境、材料与提醒；护照能不能办、赶不赶得及出发日，请用下方文案问客服。</p>
+    <div class="vc-questions">
+      <fieldset class="vc-q">
+        <legend>1. 入境目的</legend>
+        <div class="vc-pills">
+          <button type="button" class="vc-pill" data-q="purpose" data-value="tourism" aria-pressed="false">旅游观光</button>
+          <button type="button" class="vc-pill" data-q="purpose" data-value="business" aria-pressed="false">商务考察・出差</button>
+        </div>
+      </fieldset>
+      <fieldset class="vc-q">
+        <legend>2. 护照／证件类型</legend>
+        <div class="vc-pills">
+          <button type="button" class="vc-pill" data-q="passport" data-value="hkmotw" aria-pressed="false">香港／台湾／澳门护照</button>
+          <button type="button" class="vc-pill" data-q="passport" data-value="cn" aria-pressed="false">中国大陆护照</button>
+          <button type="button" class="vc-pill" data-q="passport" data-value="other" aria-pressed="false">其他国家护照</button>
+        </div>
+      </fieldset>
+      <fieldset class="vc-q">
+        <legend>3. 出发时间</legend>
+        <div class="vc-pills">
+          <button type="button" class="vc-pill" data-q="timing" data-value="rush" aria-pressed="false">7 天内急件</button>
+          <button type="button" class="vc-pill" data-q="timing" data-value="normal" aria-pressed="false">7 天以上一般件</button>
+        </div>
+      </fieldset>
+    </div>
+    <div class="vc-result" id="vc-result" aria-live="polite">
+      <p class="vc-wait">点完三题后，这里会依本页已公开内容整理建议方向与材料。</p>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap">
     <div class="visa-guide-intro">
@@ -157,21 +193,21 @@
     </div>
 
     <div class="visa-guide-grid">
-      <div class="vg-card vg-gold">
+      <div class="vg-card vg-gold" id="visa-paper">
         <img class="vg-banner" src="../images/visa/visa-paper.jpg" alt="旅客双手翻开护照，内页盖满出入境印章，示意另纸签可直接通关" width="1200" height="750" loading="lazy">
         <h4>另纸签（最方便）</h4>
         <div class="vg-block"><strong><svg class="vg-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="1.5" y="3.5" width="13" height="9" rx="1.2"/><circle cx="8" cy="8" r="2"/></svg>大概价钱</strong><p>代办服务约<span class="vg-amount">US$35起</span>（依天数／次数／时效不同）</p></div>
         <div class="vg-block"><strong><svg class="vg-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><polyline points="3,8.2 6.3,11.5 13,4.2"/></svg>优点</strong><p>直接通关，不用到达越南后才换取。</p></div>
         <div class="vg-block"><strong><svg class="vg-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.7 14.5 13.5H1.5Z"/><line x1="8" y1="6.3" x2="8" y2="9.4"/><circle class="vg-ico-dot" cx="8" cy="11.5" r="0.7"/></svg>注意事项</strong><p>需要透过旅行社代办，或亲自跑到领事馆办理，预留3～5天邮寄或取件时间。</p></div>
       </div>
-      <div class="vg-card vg-accent">
+      <div class="vg-card vg-accent" id="visa-approval">
         <img class="vg-banner" src="../images/visa/visa-approval.jpg" alt="机场大厅内旅客在柜台前排队等候，示意批文签证落地后需现场办理" width="1200" height="750" loading="lazy">
         <h4>批文签证（救命用）</h4>
         <div class="vg-block"><strong><svg class="vg-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="1.5" y="3.5" width="13" height="9" rx="1.2"/><circle cx="8" cy="8" r="2"/></svg>大概价钱</strong><p>代办服务约<span class="vg-amount">US$4起</span>，另需在越南现场缴付<span class="vg-amount">US$25</span>手续费</p></div>
         <div class="vg-block"><strong><svg class="vg-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><polyline points="3,8.2 6.3,11.5 13,4.2"/></svg>优点</strong><p>适合紧急出发的游客，只需1天即可拿到批文！</p></div>
         <div class="vg-block"><strong><svg class="vg-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.7 14.5 13.5H1.5Z"/><line x1="8" y1="6.3" x2="8" y2="9.4"/><circle class="vg-ico-dot" cx="8" cy="11.5" r="0.7"/></svg>注意事项</strong><p>到达越南后需排队办理落地签，并支付<span class="vg-amount">25美元</span>的额外费用。</p></div>
       </div>
-      <div class="vg-card vg-jade">
+      <div class="vg-card vg-jade" id="visa-evisa">
         <img class="vg-banner" src="../images/visa/visa-evisa.jpg" alt="旅客在咖啡店用笔记本电脑线上申请，示意电子签证全球皆可线上办理" width="1200" height="750" loading="lazy">
         <h4>电子签证（超划算）</h4>
         <div class="vg-block"><strong><svg class="vg-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="1.5" y="3.5" width="13" height="9" rx="1.2"/><circle cx="8" cy="8" r="2"/></svg>大概价钱</strong><p>官方规费约<span class="vg-amount">US$25</span>，如需加急代办服务约<span class="vg-amount">US$37起</span></p></div>
@@ -233,7 +269,7 @@
   </div>
 </section>
 
-<section class="alt">
+<section class="alt" id="visa-compare">
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow">签证类型对比</span>
@@ -538,5 +574,6 @@
   }
 })();
 </script>
+<script src="../js/visa-checker.js"></script>
 </body>
 </html>
