@@ -2112,3 +2112,362 @@ a.member-center-card:hover{border-color:var(--gold-dark);box-shadow:0 8px 22px r
   .faq-item summary{font-size:15.5px;padding:13px 12px}
   .faq-answer{padding:0 12px 14px;font-size:14.5px}
 }
+
+/* ===== 私人定制行程：靈感卡 + 三步點選 ===== */
+#itinerary{
+  background:#f4efe6;
+  overflow-x:clip;
+}
+#itinerary .sec-head{max-width:38em;margin-bottom:28px}
+#itinerary .sec-head h2{font-size:clamp(28px,3.2vw,40px);line-height:1.35}
+#itinerary .wrap{max-width:1080px}
+.tailor-cards,.tailor-card,.tailor-summary,.tailor-grid,.tailor-field,.tailor-actions{min-width:0}
+.tailor-pills button{flex:0 0 auto}
+.tailor-block{margin-top:8px}
+.tailor-block + .tailor-block{margin-top:42px}
+.tailor-kicker{max-width:40em;margin-bottom:16px}
+.tailor-kicker h3{font-size:clamp(22px,2.6vw,28px);line-height:1.4;margin:0 0 6px}
+.tailor-kicker p{margin:0;color:var(--muted);font-size:14.5px}
+.tailor-cards{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:14px;
+}
+.tailor-card{
+  appearance:none;
+  display:flex;
+  flex-direction:column;
+  text-align:left;
+  padding:0;
+  margin:0;
+  border:1px solid var(--line-strong);
+  background:var(--paper);
+  color:var(--ink);
+  cursor:pointer;
+  border-radius:2px;
+  overflow:hidden;
+  font:inherit;
+  transition:border-color .2s, transform .2s, box-shadow .2s;
+}
+.tailor-card:hover{
+  border-color:var(--accent);
+  transform:translateY(-2px);
+  box-shadow:0 12px 28px rgba(33,28,21,.08);
+}
+.tailor-card[aria-pressed="true"]{
+  border-color:var(--accent);
+  box-shadow:0 0 0 1px var(--accent), 0 12px 28px rgba(162,59,46,.12);
+}
+.tailor-card img{
+  width:100%;
+  height:158px;
+  object-fit:cover;
+  background:var(--paper-alt);
+}
+.tailor-card-body{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:6px;
+  flex:1;
+  padding:14px 14px 16px;
+}
+.tailor-card[aria-pressed="true"] .tailor-card-body{background:#fbf6ee}
+.tailor-badge{
+  font-size:11px;
+  letter-spacing:.14em;
+  color:var(--gold-dark);
+  border:1px solid rgba(129,100,48,.4);
+  padding:2px 8px;
+  line-height:1.7;
+}
+.tailor-card strong{
+  font-family:var(--font-serif),serif;
+  font-size:17px;
+  line-height:1.45;
+  font-weight:700;
+  text-wrap:pretty;
+}
+.tailor-when{
+  display:block;
+  font-family:var(--font-serif),serif;
+  font-size:14px;
+  line-height:1.4;
+  color:var(--gold-dark);
+  letter-spacing:.04em;
+}
+.tailor-vibe{color:var(--muted);font-size:13px;line-height:1.55;text-wrap:pretty}
+.tailor-keep{white-space:nowrap}
+.tailor-cue{
+  margin-top:auto;
+  padding-top:4px;
+  font-size:13px;
+  letter-spacing:.04em;
+  color:var(--accent);
+}
+.tailor-card[aria-pressed="true"] .tailor-cue{font-weight:700}
+.tailor-fields{display:flex;flex-direction:column;gap:8px}
+.tailor-field{
+  border:0;
+  margin:0;
+  padding:20px 0 8px;
+  border-top:1px solid var(--line);
+}
+.tailor-field legend{
+  font-family:var(--font-serif),serif;
+  font-size:18px;
+  font-weight:700;
+  line-height:1.45;
+  padding:0;
+  margin:0 0 12px;
+}
+.tailor-field legend span,
+.tailor-label span{
+  margin-left:8px;
+  font-family:var(--font-sans),sans-serif;
+  font-weight:500;
+  font-size:12.5px;
+  letter-spacing:.04em;
+  color:var(--muted);
+}
+.tailor-label{
+  margin:14px 0 8px;
+  font-size:13px;
+  color:var(--muted);
+}
+.tailor-field .tailor-label:first-of-type{margin-top:0}
+.tailor-pills{display:flex;flex-wrap:wrap;gap:8px}
+.tailor-pills button{
+  appearance:none;
+  font:inherit;
+  font-size:14.5px;
+  line-height:1.4;
+  padding:10px 14px;
+  min-height:44px;
+  border-radius:999px;
+  border:1px solid var(--line-strong);
+  background:#fbf8f2;
+  color:var(--ink);
+  cursor:pointer;
+  max-width:100%;
+  text-align:center;
+}
+.tailor-pills button:hover{border-color:var(--accent)}
+.tailor-pills button[aria-pressed="true"]{
+  background:var(--ink);
+  border-color:var(--ink);
+  color:var(--paper);
+}
+.tailor-pills button[aria-pressed="true"]:hover{
+  background:var(--accent);
+  border-color:var(--accent);
+}
+.tailor-hint{margin:8px 0 0;font-size:13px;color:var(--muted);line-height:1.6}
+.tailor-pax-tools{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:10px 14px;
+  margin-top:12px;
+}
+.tailor-stepper{
+  display:inline-flex;
+  align-items:center;
+  border:1px solid var(--line-strong);
+  background:#fbf8f2;
+}
+.tailor-stepper button{
+  width:44px;
+  height:44px;
+  border:0;
+  background:transparent;
+  color:var(--ink);
+  font:inherit;
+  font-size:20px;
+  line-height:1;
+  cursor:pointer;
+}
+.tailor-stepper button:hover{color:var(--accent)}
+.tailor-stepper button:disabled{color:var(--line-strong);cursor:default}
+.tailor-stepper output{
+  min-width:3.2em;
+  padding:0 4px;
+  text-align:center;
+  font-size:15px;
+  font-variant-numeric:tabular-nums;
+}
+.tailor-summary{
+  margin-top:28px;
+  background:var(--paper);
+  border:1px solid var(--line-strong);
+  padding:26px 24px 22px;
+  scroll-margin-top:88px;
+  box-shadow:0 16px 40px rgba(33,28,21,.05);
+}
+.tailor-summary .eyebrow{margin-bottom:8px}
+.tailor-inspo{
+  margin:0 0 8px;
+  font-size:13px;
+  letter-spacing:.08em;
+  color:var(--gold-dark);
+}
+.tailor-summary h3{
+  font-size:clamp(22px,3vw,30px);
+  line-height:1.45;
+  margin:0 0 8px;
+  overflow-wrap:anywhere;
+  text-wrap:pretty;
+}
+.tailor-summary h3.is-empty{
+  font-family:var(--font-sans),sans-serif;
+  font-weight:500;
+  font-size:18px;
+  color:var(--muted);
+}
+.tailor-summary-lead{margin:0 0 16px;color:var(--muted);font-size:14px}
+.tailor-extra-flag{margin:-6px 0 14px;font-size:13px;color:var(--gold-dark)}
+.tailor-actions{display:flex;flex-wrap:wrap;gap:10px}
+.tailor-wa,.tailor-copy{
+  appearance:none;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  min-height:48px;
+  padding:12px 18px;
+  font:inherit;
+  font-size:15px;
+  line-height:1.45;
+  letter-spacing:.02em;
+  text-align:center;
+  cursor:pointer;
+  border-radius:2px;
+  max-width:100%;
+}
+.tailor-wa{
+  flex:1 1 280px;
+  background:var(--ink);
+  color:var(--paper);
+  border:1px solid var(--ink);
+}
+.tailor-wa:hover{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+.tailor-wa img{width:18px;height:18px;flex-shrink:0}
+.tailor-copy{
+  flex:1 1 220px;
+  background:transparent;
+  color:var(--ink);
+  border:1px solid var(--line-strong);
+}
+.tailor-copy:hover{border-color:var(--accent);color:var(--accent)}
+.tailor-copy.is-done{border-color:var(--jade);color:var(--jade)}
+.tailor-copy-status{
+  min-height:1.4em;
+  margin:8px 0 0;
+  font-size:13px;
+  color:var(--jade);
+}
+.tailor-mail{margin:8px 0 0;font-size:13px;color:var(--muted)}
+.tailor-mail a{border-bottom:1px solid rgba(107,98,85,.45)}
+.tailor-mail a:hover{color:var(--gold-dark);border-bottom-color:var(--gold-dark)}
+.tailor-fallback{
+  margin:10px 0 0;
+  padding:12px 14px;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  font-family:var(--font-sans),sans-serif;
+  font-size:13px;
+  line-height:1.65;
+  color:var(--ink);
+  background:var(--paper-alt);
+  border:1px solid var(--line);
+  max-width:100%;
+}
+.tailor-more{margin-top:18px}
+.tailor-more-btn{
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  text-align:left;
+  background:transparent;
+  border:1px dashed var(--line-strong);
+  padding:14px 16px;
+  min-height:52px;
+  cursor:pointer;
+  font:inherit;
+  font-size:15px;
+  line-height:1.5;
+  color:var(--ink);
+}
+.tailor-more-btn:hover{border-color:var(--accent)}
+.tailor-more-btn .chev{
+  flex-shrink:0;
+  color:var(--muted);
+  transition:transform .2s;
+}
+.tailor-more-btn[aria-expanded="true"]{border-style:solid;border-bottom-color:transparent}
+.tailor-more-btn[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.tailor-more-panel{
+  border:1px solid var(--line-strong);
+  border-top:0;
+  background:rgba(255,252,247,.72);
+  padding:8px 16px 16px;
+}
+.tailor-more-panel[hidden]{display:none}
+.tailor-more-lead{margin:8px 0 14px;font-size:13.5px;color:var(--muted)}
+.tailor-subhead{
+  margin:8px 0 10px;
+  font-family:var(--font-serif),serif;
+  font-size:16px;
+  font-weight:700;
+}
+.tailor-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px 16px;
+  margin-bottom:8px;
+}
+.tailor-grid label,.tailor-note{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  font-size:13px;
+  color:var(--muted);
+}
+.tailor-grid input,.tailor-grid select,.tailor-note textarea{
+  display:block;
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  font:inherit;
+  font-size:15px;
+  color:var(--ink);
+  background:transparent;
+  border:none;
+  border-bottom:1px solid var(--line-strong);
+  border-radius:0;
+  padding:8px 2px;
+}
+.tailor-grid input:focus,.tailor-grid select:focus,.tailor-note textarea:focus{
+  outline:none;
+  border-bottom-color:var(--accent);
+}
+.tailor-note{margin-top:8px}
+.tailor-note textarea{min-height:88px;resize:vertical}
+@media (max-width:900px){
+  .tailor-cards{grid-template-columns:1fr 1fr}
+  .tailor-card img{height:180px}
+}
+@media (max-width:720px){
+  #itinerary{padding:56px 0 64px}
+  .tailor-cards{grid-template-columns:1fr}
+  .tailor-card img{height:200px}
+  .tailor-grid{grid-template-columns:1fr}
+  .tailor-actions{flex-direction:column}
+  .tailor-wa,.tailor-copy{width:100%}
+  .tailor-summary{padding:20px 16px 18px}
+}
+@media (prefers-reduced-motion:reduce){
+  .tailor-card:hover{transform:none}
+}

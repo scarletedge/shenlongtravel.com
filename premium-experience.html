@@ -125,280 +125,233 @@
     <div class="sec-head">
       <span class="eyebrow">02 · Tailored Itinerary</span>
       <h2>私人定制行程——走出您的體面</h2>
-      <p>我們不提供固定套裝行程。告訴我們您的細節，團隊將為您規劃專屬路線——不確定的欄位可以跳過，先填您知道的部分就好。</p>
+      <p>不必先填航班。點一張情境，或用下面三步點選目的地、天數與玩法，大約三十秒就能把方向傳給在地團隊。</p>
     </div>
 
-    <div class="form-box" id="itin-form">
+    <div class="tailor" id="tailor"
+      data-hello="您好，我想請升龍旅行社幫忙整理一趟越南私人定制行程方向（先諮詢，尚未付款）。"
+      data-inspo-label="靈感參考："
+      data-dest-label="想去："
+      data-days-label="天數："
+      data-pax-label="同行："
+      data-vibe-label="玩法："
+      data-extra-label="航班與補充："
+      data-arrive-label="抵達："
+      data-depart-label="離境："
+      data-note-label="備註："
+      data-bare="還沒點選細節，請先幫我出幾個方向。"
+      data-close="請依以上方向給我專屬行程建議。實際安排以客服確認為準，此訊息不含報價。"
+      data-empty="點選上方靈感或三步，這裡會即時組成您的需求"
+      data-applied="已套用，可再調整"
+      data-days-hint="這張靈感是 {card}，已先對到最接近的「{pill}」。想改天數，直接再點。"
+      data-mail-subject="越南私人定制行程諮詢"
+      data-contact="WhatsApp（官網一鍵諮詢，未留個人號碼）"
+      data-email-contact="電郵 vietnam@shenlongtravel.com（訪客自行寄出）"
+      data-pax-from="人"
+      data-person="位">
 
-      <!-- 模組1：行程總覽 -->
-      <div class="itin-module">
-        <div class="itin-module-head"><span class="num">01 / 05</span><h3>行程總覽</h3></div>
-
-        <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-bottom:14px;cursor:pointer">
-          <input type="checkbox" id="it-arrive-not-booked" style="accent-color:var(--accent);width:16px;height:16px"> 機票尚未預訂（先確定行程，還沒訂機票也沒關係）
-        </label>
-        <div id="it-arrive-fields">
-          <div class="form-row">
-            <div class="field">
-              <label for="it-arrive-date">預計抵達日期</label>
-              <input id="it-arrive-date" type="date">
-            </div>
-            <div class="field">
-              <label for="it-arrive-time">抵達時間</label>
-              <input id="it-arrive-time" type="time">
-            </div>
-          </div>
-          <div class="field" style="margin-bottom:22px">
-            <label for="it-arrive-airport">抵達機場</label>
-            <select id="it-arrive-airport"><option value="">請選擇或稍後於備註說明</option></select>
-          </div>
+      <div class="tailor-block">
+        <div class="tailor-kicker">
+          <span class="eyebrow">Scenario</span>
+          <h3>熱門情境靈感</h3>
+          <p>點一張，下面的目的地、天數與玩法會先填好，還能再改。</p>
         </div>
-        <div class="field" id="it-arrive-month-wrap" style="display:none;margin-bottom:22px">
-          <label for="it-arrive-month">預計出發月份</label>
-          <input id="it-arrive-month" type="month">
-        </div>
-
-        <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-bottom:14px;cursor:pointer">
-          <input type="checkbox" id="it-depart-not-booked" style="accent-color:var(--accent);width:16px;height:16px"> 回程機票尚未預訂
-        </label>
-        <div id="it-depart-fields">
-          <div class="form-row">
-            <div class="field">
-              <label for="it-depart-date">預計離境日期</label>
-              <input id="it-depart-date" type="date">
-            </div>
-            <div class="field">
-              <label for="it-depart-time">離境時間</label>
-              <input id="it-depart-time" type="time">
-            </div>
-          </div>
-          <div class="field" style="margin-bottom:22px">
-            <label for="it-depart-airport">離境機場</label>
-            <select id="it-depart-airport"><option value="">請選擇或稍後於備註說明</option></select>
-          </div>
-        </div>
-        <div class="field" id="it-depart-month-wrap" style="display:none;margin-bottom:22px">
-          <label for="it-depart-month">預計回程月份</label>
-          <input id="it-depart-month" type="month">
-        </div>
-
-        <div class="field" style="margin-bottom:22px">
-          <label for="it-days">行程天數</label>
-          <select id="it-days">
-            <option value="">請選擇</option>
-            <option>3天2晚</option><option>4天3晚</option><option>5天4晚</option>
-            <option>6天5晚</option><option>7天6晚</option><option>更長／自訂</option>
-          </select>
-        </div>
-        <div class="field">
-          <label>出行目的（可複選）</label>
-          <div class="tag-select" data-group="purpose">
-            <button type="button" data-value="商務考察">商務考察</button>
-            <button type="button" data-value="公司團建">公司團建</button>
-            <button type="button" data-value="休閒度假">休閒度假</button>
-            <button type="button" data-value="奢華蜜月">奢華蜜月</button>
-            <button type="button" data-value="深度文化">深度文化</button>
-            <button type="button" data-value="高爾夫之旅">高爾夫之旅</button>
-            <button type="button" data-value="其它">其它</button>
-          </div>
+        <div class="tailor-cards">
+          <button type="button" class="tailor-card" data-scenario="phuquoc" data-title="富國島海島放空" data-dest="phuquoc" data-days="d56" data-days-label="4–5 天" data-vibe="relax car" aria-pressed="false">
+            <img src="images/cities/phuquoc.jpg" alt="" width="640" height="400" decoding="async">
+            <span class="tailor-card-body">
+              <span class="tailor-badge">海島放空</span>
+              <strong>富國島海島放空</strong>
+              <span class="tailor-when">4–5 天</span>
+              <span class="tailor-vibe">海景度假・私人包車・不趕行程</span>
+              <span class="tailor-cue" data-cue="套用這個靈感">套用這個靈感</span>
+            </span>
+          </button>
+          <button type="button" class="tailor-card" data-scenario="north" data-title="北越經典慢遊" data-dest="hanoi ninhbinh" data-days="d56" data-days-label="5 天" data-vibe="classic" aria-pressed="false">
+            <img src="images/city-guide/hanoi-halong.jpg" alt="" width="640" height="400" decoding="async">
+            <span class="tailor-card-body">
+              <span class="tailor-badge">北越慢遊</span>
+              <strong>北越經典慢遊</strong>
+              <span class="tailor-when">5 天</span>
+              <span class="tailor-vibe">河內・下龍灣／寧平・<span class="tailor-keep">在地自有團隊</span></span>
+              <span class="tailor-cue" data-cue="套用這個靈感">套用這個靈感</span>
+            </span>
+          </button>
+          <button type="button" class="tailor-card" data-scenario="central" data-title="中越古城海灣" data-dest="danang" data-days="d56" data-days-label="4–5 天" data-vibe="food" aria-pressed="false">
+            <img src="images/city-guide/danang-2.jpg" alt="" width="640" height="400" decoding="async">
+            <span class="tailor-card-body">
+              <span class="tailor-badge">古城海灣</span>
+              <strong>中越古城海灣</strong>
+              <span class="tailor-when">4–5 天</span>
+              <span class="tailor-vibe">峴港・會安・美食與拍照</span>
+              <span class="tailor-cue" data-cue="就想這樣玩">就想這樣玩</span>
+            </span>
+          </button>
+          <button type="button" class="tailor-card" data-scenario="business" data-title="商務考察＋專屬包車" data-dest="hcmc hanoi" data-days="d34" data-days-label="3–5 天" data-vibe="biz car" aria-pressed="false">
+            <img src="images/cities/hcmc.jpg" alt="" width="640" height="400" decoding="async">
+            <span class="tailor-card-body">
+              <span class="tailor-badge">商務包車</span>
+              <strong>商務考察＋專屬包車</strong>
+              <span class="tailor-when">3–5 天</span>
+              <span class="tailor-vibe">胡志明／河內・<span class="tailor-keep">中英越團隊・行程彈性</span></span>
+              <span class="tailor-cue" data-cue="套用這個靈感">套用這個靈感</span>
+            </span>
+          </button>
         </div>
       </div>
 
-      <!-- 模組2：精準預算設置 -->
-      <div class="itin-module">
-        <div class="itin-module-head"><span class="num">02 / 05</span><h3>精準預算設置</h3></div>
-        <div class="field" style="margin-bottom:22px">
-          <label>每晚酒店預算（每房／每晚，越南盾）</label>
-          <div class="radio-card-group" data-group="hotelBudget">
-            <label class="radio-card"><input type="radio" name="hotelBudget" value="奢華頂級（3,000,000₫以上）"><span class="txt"><strong>奢華頂級</strong><span>3,000,000₫ 以上</span></span></label>
-            <label class="radio-card"><input type="radio" name="hotelBudget" value="高端精品（1,500,000–2,999,999₫）"><span class="txt"><strong>高端精品</strong><span>1,500,000 – 2,999,999₫</span></span></label>
-            <label class="radio-card"><input type="radio" name="hotelBudget" value="舒適經濟（1,500,000₫以下）"><span class="txt"><strong>舒適經濟</strong><span>1,500,000₫ 以下</span></span></label>
-            <label class="radio-card"><input type="radio" name="hotelBudget" value="尚無概念，請根據行程推薦"><span class="txt"><strong>尚無概念</strong><span>請根據行程推薦</span></span></label>
-          </div>
+      <div class="tailor-block" id="tailor-picker">
+        <div class="tailor-kicker">
+          <span class="eyebrow">Three taps</span>
+          <h3>3 步點選，30 秒組出專屬行程</h3>
+          <p>全程點選即可，沒有必填的文字欄。</p>
         </div>
-        <div class="field">
-          <label>餐飲比例分配（每人／每餐，越南盾；三格約加總100%，僅供參考）</label>
-          <div class="mini-num-row">
-            <div class="field"><label style="font-size:12px">頂級／米其林（1,000,000₫+） %</label><input class="it-ratio" id="it-ratio-top" type="number" min="0" max="100" placeholder="建議 20"></div>
-            <div class="field"><label style="font-size:12px">高端精緻（500,000–999,999₫） %</label><input class="it-ratio" id="it-ratio-mid" type="number" min="0" max="100" placeholder="建議 50"></div>
-            <div class="field"><label style="font-size:12px">平價地道（100,000–499,999₫） %</label><input class="it-ratio" id="it-ratio-low" type="number" min="0" max="100" placeholder="建議 30"></div>
-          </div>
-          <p class="mini-num-sum" id="it-ratio-sum">目前加總：0%</p>
-        </div>
+        <div class="tailor-fields">
+          <fieldset class="tailor-field">
+            <legend>Step 1 · 想去哪裡？<span>可複選</span></legend>
+            <div class="tailor-pills" data-group="dest" data-multi="true">
+              <button type="button" data-value="hanoi" aria-pressed="false">河內・下龍灣</button>
+              <button type="button" data-value="ninhbinh" aria-pressed="false">寧平</button>
+              <button type="button" data-value="danang" aria-pressed="false">峴港・會安</button>
+              <button type="button" data-value="hcmc" aria-pressed="false">胡志明市</button>
+              <button type="button" data-value="phuquoc" aria-pressed="false">富國島</button>
+              <button type="button" data-value="dalat" aria-pressed="false">大叻・芽莊</button>
+              <button type="button" data-value="unsure" aria-pressed="false">還沒決定，請團隊推薦</button>
+            </div>
+          </fieldset>
 
-        <div class="budget-estimate" id="it-budget-estimate">
-          <span class="be-label">即時預估行程總預算</span>
-          <p class="be-empty">選好人數、天數、酒店預算與餐飲比例後，這裡會自動估算</p>
+          <fieldset class="tailor-field">
+            <legend>Step 2 · 大概幾天、幾位同行？</legend>
+            <p class="tailor-label" id="tailor-days-label">天數</p>
+            <div class="tailor-pills" data-group="days" role="group" aria-labelledby="tailor-days-label">
+              <button type="button" data-value="d34" aria-pressed="false">3–4 天</button>
+              <button type="button" data-value="d56" aria-pressed="false">5–6 天</button>
+              <button type="button" data-value="d7" aria-pressed="false">7 天以上</button>
+              <button type="button" data-value="dunsure" aria-pressed="false">尚未決定</button>
+            </div>
+            <p class="tailor-hint" id="tailor-days-hint" hidden></p>
+            <p class="tailor-label" id="tailor-pax-label">同行人數</p>
+            <div class="tailor-pills" data-group="pax" role="group" aria-labelledby="tailor-pax-label">
+              <button type="button" data-value="p2" aria-pressed="false">2 人</button>
+              <button type="button" data-value="p34" aria-pressed="false">3–4 人</button>
+              <button type="button" data-value="p58" aria-pressed="false">5–8 人</button>
+              <button type="button" data-value="p915" aria-pressed="false">9–15 人</button>
+              <button type="button" data-value="p16" aria-pressed="false">16 人以上</button>
+            </div>
+            <div class="tailor-pax-tools">
+              <div class="tailor-stepper">
+                <button type="button" id="tailor-pax-minus" aria-label="減少一位">−</button>
+                <output id="tailor-pax-count" aria-live="polite">—</output>
+                <button type="button" id="tailor-pax-plus" aria-label="增加一位">＋</button>
+              </div>
+              <span class="tailor-hint">或用按鈕指定人數</span>
+            </div>
+          </fieldset>
+
+          <fieldset class="tailor-field">
+            <legend>Step 3 · 這次想怎麼玩？<span>可複選</span></legend>
+            <div class="tailor-pills" data-group="vibe" data-multi="true">
+              <button type="button" data-value="relax" aria-pressed="false">輕鬆放空度假</button>
+              <button type="button" data-value="classic" aria-pressed="false">經典必去景點</button>
+              <button type="button" data-value="food" aria-pressed="false">美食與在地體驗</button>
+              <button type="button" data-value="family" aria-pressed="false">親子／長輩慢遊</button>
+              <button type="button" data-value="biz" aria-pressed="false">商務考察接待</button>
+              <button type="button" data-value="car" aria-pressed="false">全程私人包車</button>
+            </div>
+          </fieldset>
         </div>
       </div>
 
-      <!-- 模組3：成員結構與同行細節 -->
-      <div class="itin-module">
-        <div class="itin-module-head"><span class="num">03 / 05</span><h3>成員結構與同行細節</h3></div>
-        <div class="form-row">
-          <div class="field">
-            <label for="it-adults">成人數</label>
-            <input id="it-adults" type="text" placeholder="例：4">
-          </div>
-          <div class="field">
-            <label for="it-children">兒童數（含年齡）</label>
-            <input id="it-children" type="text" placeholder="例：1位，6歲">
-          </div>
+      <div class="tailor-summary" id="tailor-summary" tabindex="-1">
+        <span class="eyebrow">Live brief</span>
+        <p class="tailor-inspo" id="tailor-inspo" hidden></p>
+        <h3 id="tailor-summary-line" class="is-empty" aria-live="polite">點選上方靈感或三步，這裡會即時組成您的需求</h3>
+        <p class="tailor-summary-lead">不用填完也能送出。團隊收到後再跟您確認細節，這則訊息不含報價。</p>
+        <p class="tailor-extra-flag" id="tailor-extra-flag" hidden>航班或備註會一併帶進訊息。</p>
+        <div class="tailor-actions">
+          <a class="tailor-wa" id="tailor-wa" data-base="https://wa.me/85268746147" href="https://wa.me/85268746147" target="_blank" rel="noopener noreferrer">
+            <img src="images/icons/whatsapp.svg" alt="" width="18" height="18">
+            一鍵傳 WhatsApp，免費拿專屬行程方向
+          </a>
+          <button type="button" class="tailor-copy" id="tailor-copy" data-done="已複製" data-fail="這次沒能複製，請再點一次，或選取下方文字。">複製需求（貼給微信／LINE）</button>
         </div>
-        <div class="field" style="margin-bottom:22px">
-          <label for="it-seniors">長輩數（含年齡）</label>
-          <input id="it-seniors" type="text" placeholder="例：2位，65歲、68歲">
-        </div>
-        <div class="form-row">
-          <div class="field">
-            <label for="it-nationality">國籍（涉及簽證安排）</label>
-            <input id="it-nationality" type="text" placeholder="例：台灣">
-          </div>
-          <div class="field">
-            <label for="it-luggage">托運行李數量（件）</label>
-            <input id="it-luggage" type="text" placeholder="例：6件">
-          </div>
-        </div>
-        <div class="field" style="margin-bottom:22px">
-          <label>偏好溝通語言（可複選）</label>
-          <div class="tag-select" data-group="languages">
-            <button type="button" data-value="中文">中文</button>
-            <button type="button" data-value="粵語">粵語</button>
-            <button type="button" data-value="英文">英文</button>
-            <button type="button" data-value="越語">越語</button>
-            <button type="button" data-value="日語">日語</button>
-            <button type="button" data-value="韓語">韓語</button>
-          </div>
-        </div>
-        <div class="field">
-          <label for="it-special-luggage">大型特規行李（高爾夫球包／輪椅／推車等，無則留空）</label>
-          <input id="it-special-luggage" type="text" placeholder="例：高爾夫球包 x2">
-        </div>
+        <p class="tailor-copy-status" id="tailor-copy-status" role="status" aria-live="polite"></p>
+        <pre class="tailor-fallback" id="tailor-copy-fallback" hidden></pre>
+        <p class="tailor-mail">或來信 <a id="tailor-mail" data-email="vietnam@shenlongtravel.com" href="mailto:vietnam@shenlongtravel.com">vietnam@shenlongtravel.com</a></p>
       </div>
 
-      <!-- 模組4：區域與風格偏好 -->
-      <div class="itin-module">
-        <div class="itin-module-head"><span class="num">04 / 05</span><h3>區域與風格偏好　<span style="font-size:12px;color:var(--gold);font-weight:400">— 帶您玩最想玩的地方</span></h3></div>
-        <div class="field" style="margin-bottom:22px">
-          <label>意向區域（可複選，想去哪就點哪）</label>
-          <div class="region-groups mt-lg" style="margin-top:14px">
-            <div class="region-group">
-              <span class="region-label">北部</span>
-              <div class="tag-select" data-group="regions">
-                <button type="button" data-value="河內">河內</button>
-                <button type="button" data-value="下龍灣">下龍灣</button>
-                <button type="button" data-value="寧平">寧平</button>
-                <button type="button" data-value="沙壩">沙壩</button>
-              </div>
-            </div>
-            <div class="region-group">
-              <span class="region-label">中部</span>
-              <div class="tag-select" data-group="regions">
-                <button type="button" data-value="峴港">峴港</button>
-                <button type="button" data-value="會安">會安</button>
-                <button type="button" data-value="順化">順化</button>
-                <button type="button" data-value="芽莊">芽莊</button>
-              </div>
-            </div>
-            <div class="region-group">
-              <span class="region-label">南部</span>
-              <div class="tag-select" data-group="regions">
-                <button type="button" data-value="胡志明市">胡志明市</button>
-                <button type="button" data-value="美奈">美奈</button>
-                <button type="button" data-value="富國島">富國島</button>
-              </div>
-            </div>
-            <div class="region-group">
-              <span class="region-label">　</span>
-              <div class="tag-select" data-group="regions">
-                <button type="button" data-value="尚無概念，由專業團隊全權規劃">✨ 尚無概念，由專業團隊全權規劃</button>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="field">
-          <label>行程節奏</label>
-          <div class="tag-select" data-group="pace" data-single="true">
-            <button type="button" data-value="緊湊豐富">緊湊豐富</button>
-            <button type="button" data-value="鬆弛度假">鬆弛度假</button>
-            <button type="button" data-value="夜貓／夜生活偏好">夜貓／夜生活偏好</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- 模組5：管家式加值服務（選填，折疊） -->
-      <div class="itin-module optional" style="padding:0;border:none;background:none">
-        <button type="button" class="itin-toggle-btn" id="itin-optional-toggle">
-          <h3>05 / 05　管家式加值服務與細節（選填）</h3>
-          <span class="arrow">▾</span>
+      <div class="tailor-more">
+        <button type="button" class="tailor-more-btn" id="tailor-more-btn" aria-expanded="false" aria-controls="tailor-more-panel">
+          <span>已有航班或更多細節？展開補充（選填）</span>
+          <span class="chev" aria-hidden="true">▾</span>
         </button>
-        <div class="itin-collapsible-body" id="itin-optional-body">
-          <div class="field" style="margin-bottom:22px">
-            <label>落地接駁與簽證</label>
-            <div class="tag-select" data-group="addons">
-              <button type="button" data-value="VIP機場快速通關">VIP機場快速通關</button>
-              <button type="button" data-value="簽證代辦">簽證代辦</button>
-              <button type="button" data-value="eSIM/上網卡代辦">eSIM/上網卡代辦</button>
-              <button type="button" data-value="包車服務">包車服務</button>
-              <button type="button" data-value="專屬語言導遊">專屬語言導遊</button>
-            </div>
+        <div class="tailor-more-panel" id="tailor-more-panel" hidden>
+          <p class="tailor-more-lead">沒有也沒關係。若已經訂了機票，或想補充飲食、慶祝、行李，寫在這裡就會一起送出。只知道月份的話，寫在備註即可。</p>
+          <h4 class="tailor-subhead">去程</h4>
+          <div class="tailor-grid">
+            <label>預計抵達日期<input id="tailor-arrive-date" type="date" autocomplete="off"></label>
+            <label>抵達時間<input id="tailor-arrive-time" type="time" autocomplete="off"></label>
+            <label>抵達機場
+              <select id="tailor-arrive-airport">
+                <option value="">尚未確定</option>
+                <option>河內內排機場</option>
+                <option>胡志明新山一機場</option>
+                <option>峴港機場</option>
+                <option>金蘭機場（芽莊）</option>
+                <option>富國島機場</option>
+                <option>海防吉埠機場</option>
+                <option>順化富牌機場</option>
+                <option>大叻蓮香機場</option>
+                <option>芹苴機場</option>
+                <option>雲屯機場（下龍）</option>
+                <option>榮市機場</option>
+                <option>朱萊機場（廣南）</option>
+                <option>波萊古機場</option>
+                <option>邦美蜀機場</option>
+                <option>歸仁機場</option>
+                <option>綏和機場</option>
+                <option>崑島機場</option>
+                <option>迪石機場</option>
+                <option>洞海機場</option>
+                <option>奠邊府機場</option>
+              </select>
+            </label>
           </div>
-          <div class="field" style="margin-bottom:22px">
-            <label>飲食禁忌</label>
-            <div class="tag-select" data-group="dietary">
-              <button type="button" data-value="全素/蛋奶素">全素/蛋奶素</button>
-              <button type="button" data-value="不吃牛肉">不吃牛肉</button>
-              <button type="button" data-value="不吃豬肉">不吃豬肉</button>
-              <button type="button" data-value="不吃海鮮">不吃海鮮</button>
-              <button type="button" data-value="嚴格食物過敏">嚴格食物過敏</button>
-            </div>
-            <input id="it-dietary-note" type="text" placeholder="嚴格過敏請說明過敏原" style="margin-top:10px;border:none;border-bottom:1px solid var(--line-strong);background:transparent;padding:8px 2px;width:100%;font-family:inherit;font-size:14px">
+          <h4 class="tailor-subhead">回程</h4>
+          <div class="tailor-grid">
+            <label>預計離境日期<input id="tailor-depart-date" type="date" autocomplete="off"></label>
+            <label>離境時間<input id="tailor-depart-time" type="time" autocomplete="off"></label>
+            <label>離境機場
+              <select id="tailor-depart-airport">
+                <option value="">尚未確定</option>
+                <option>河內內排機場</option>
+                <option>胡志明新山一機場</option>
+                <option>峴港機場</option>
+                <option>金蘭機場（芽莊）</option>
+                <option>富國島機場</option>
+                <option>海防吉埠機場</option>
+                <option>順化富牌機場</option>
+                <option>大叻蓮香機場</option>
+                <option>芹苴機場</option>
+                <option>雲屯機場（下龍）</option>
+                <option>榮市機場</option>
+                <option>朱萊機場（廣南）</option>
+                <option>波萊古機場</option>
+                <option>邦美蜀機場</option>
+                <option>歸仁機場</option>
+                <option>綏和機場</option>
+                <option>崑島機場</option>
+                <option>迪石機場</option>
+                <option>洞海機場</option>
+                <option>奠邊府機場</option>
+              </select>
+            </label>
           </div>
-          <div class="field" style="margin-bottom:22px">
-            <label>儀式感與特別安排</label>
-            <div class="tag-select" data-group="special">
-              <button type="button" data-value="生日/週年慶祝">生日/週年慶祝</button>
-              <button type="button" data-value="高爾夫球場預訂">高爾夫球場預訂</button>
-              <button type="button" data-value="隨行攝影師/航拍">隨行攝影師/航拍</button>
-              <button type="button" data-value="商務資源對接/考察">商務資源對接/考察</button>
-            </div>
-          </div>
-          <div class="field">
-            <label>開票需求</label>
-            <div class="tag-select" data-group="invoice" data-single="true">
-              <button type="button" data-value="個人">個人</button>
-              <button type="button" data-value="企業對公發票/Invoice">企業對公發票/Invoice</button>
-            </div>
-          </div>
+          <label class="tailor-note">其他備註
+            <textarea id="tailor-note" rows="3" maxlength="500" placeholder="飲食偏好、慶祝、想在海邊多留一天，都可以寫在這裡"></textarea>
+          </label>
         </div>
       </div>
-
-      <div class="field mt-lg" style="margin-bottom:22px">
-        <label for="it-note">其他需求說明</label>
-        <textarea id="it-note" rows="4" placeholder="還有什麼想讓我們知道的，都可以寫在這裡"></textarea>
-      </div>
-
-      <div class="form-row">
-        <div class="field">
-          <label for="it-contact-method">您慣用的聯絡平台</label>
-          <select id="it-contact-method">
-            <option value="WhatsApp">WhatsApp</option>
-            <option value="Zalo">Zalo</option>
-            <option value="LINE">LINE</option>
-            <option value="WeChat">WeChat</option>
-            <option value="電話">電話（直接撥打）</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="it-contact">帳號或號碼</label>
-          <input id="it-contact" type="text" placeholder="例：+886 912345678 或 帳號ID">
-        </div>
-      </div>
-
-      <p style="font-size:12px;color:var(--muted);margin:10px 0 18px">請務必選對聯絡平台，方便客服一次聯繫上您。透過表單送出：24小時內回覆；直接私訊右下角客服：1–2小時內回覆。</p>
-
-      <button type="button" class="submit-btn" id="it-submit-btn">送出定制需求</button>
-      <div id="it-result" style="margin-top:16px"></div>
     </div>
   </div>
 </section>
@@ -656,310 +609,7 @@
 <script src="js/firebase-config.js"></script>
 <script src="js/member-auth.js"></script>
 <script src="js/widget.js"></script>
-<script>
-(function () {
-  function genRequestId(prefix) {
-    var d = new Date();
-    var ymd = String(d.getFullYear()).slice(2) + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
-    var rand = Math.random().toString(36).slice(2, 6).toUpperCase();
-    return prefix + ymd + '-' + rand;
-  }
-
-  var form = document.getElementById('itin-form');
-  if (!form) return;
-
-  // ===== 機票尚未預訂：切換日期欄位與月份欄位 =====
-  function setupTicketToggle(checkboxId, fieldsId, monthWrapId) {
-    var checkbox = document.getElementById(checkboxId);
-    var fields = document.getElementById(fieldsId);
-    var monthWrap = document.getElementById(monthWrapId);
-    checkbox.addEventListener('change', function () {
-      if (checkbox.checked) {
-        fields.style.display = 'none';
-        monthWrap.style.display = 'block';
-      } else {
-        fields.style.display = '';
-        monthWrap.style.display = 'none';
-      }
-    });
-  }
-  setupTicketToggle('it-arrive-not-booked', 'it-arrive-fields', 'it-arrive-month-wrap');
-  setupTicketToggle('it-depart-not-booked', 'it-depart-fields', 'it-depart-month-wrap');
-
-  // ===== 模組5：展開／收合按鈕 =====
-  var optionalToggle = document.getElementById('itin-optional-toggle');
-  var optionalBody = document.getElementById('itin-optional-body');
-  optionalToggle.addEventListener('click', function () {
-    optionalToggle.classList.toggle('open');
-    optionalBody.classList.toggle('open');
-  });
-
-  // ===== 標籤式多選／單選 =====
-  var tagState = {};
-  form.querySelectorAll('.tag-select').forEach(function (group) {
-    var key = group.dataset.group;
-    var single = group.dataset.single === 'true';
-    tagState[key] = [];
-    group.querySelectorAll('button').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var val = btn.dataset.value;
-        if (single) {
-          group.querySelectorAll('button').forEach(function (b) { b.classList.remove('active'); });
-          btn.classList.add('active');
-          tagState[key] = [val];
-        } else {
-          btn.classList.toggle('active');
-          if (btn.classList.contains('active')) {
-            tagState[key].push(val);
-          } else {
-            tagState[key] = tagState[key].filter(function (v) { return v !== val; });
-          }
-        }
-      });
-    });
-  });
-
-  // ===== radio-card 選中樣式 =====
-  form.querySelectorAll('.radio-card-group').forEach(function (group) {
-    group.querySelectorAll('input[type="radio"]').forEach(function (radio) {
-      radio.addEventListener('change', function () {
-        group.querySelectorAll('.radio-card').forEach(function (c) { c.classList.remove('selected'); });
-        radio.closest('.radio-card').classList.add('selected');
-        updateBudgetEstimate();
-      });
-    });
-  });
-
-  // ===== 餐飲比例加總提示 =====
-  var ratioInputs = form.querySelectorAll('.it-ratio');
-  var ratioSumEl = document.getElementById('it-ratio-sum');
-  function updateRatioSum() {
-    var sum = 0;
-    ratioInputs.forEach(function (i) { sum += parseInt(i.value, 10) || 0; });
-    ratioSumEl.textContent = '目前加總：' + sum + '%';
-    ratioSumEl.classList.toggle('ok', sum === 100);
-  }
-  ratioInputs.forEach(function (i) { i.addEventListener('input', function () { updateRatioSum(); updateBudgetEstimate(); }); });
-
-  // ===== 即時預算試算 =====
-  var HOTEL_TIER_VND = {
-    '奢華頂級（3,000,000₫以上）': 4000000,
-    '高端精品（1,500,000–2,999,999₫）': 2250000,
-    '舒適經濟（1,500,000₫以下）': 1000000
-  };
-  var DINING_TIER_VND = { top: 1500000, mid: 750000, low: 300000 };
-  var VND_TO_USD = (1 / 6.7716) / 3868; // 沿用全站CNY匯率換算出的美金對越南盾比例
-  var estimateBox = document.getElementById('it-budget-estimate');
-
-  function parseCount(str) {
-    var m = (str || '').match(/\d+/);
-    return m ? parseInt(m[0], 10) : 0;
-  }
-
-  function updateBudgetEstimate() {
-    var daysVal = document.getElementById('it-days').value;
-    var m = daysVal.match(/(\d+)天(\d+)晚/);
-    var daysCount = m ? parseInt(m[1], 10) : 0;
-    var nightsCount = m ? parseInt(m[2], 10) : 0;
-
-    var adults = parseCount(document.getElementById('it-adults').value);
-    var children = parseCount(document.getElementById('it-children').value);
-    var seniors = parseCount(document.getElementById('it-seniors').value);
-    var people = adults + children + seniors;
-
-    var hotelChecked = form.querySelector('input[name="hotelBudget"]:checked');
-    var hotelPerNight = hotelChecked ? HOTEL_TIER_VND[hotelChecked.value] : undefined;
-
-    var top = parseInt(document.getElementById('it-ratio-top').value, 10) || 0;
-    var mid = parseInt(document.getElementById('it-ratio-mid').value, 10) || 0;
-    var low = parseInt(document.getElementById('it-ratio-low').value, 10) || 0;
-    var hasRatio = (top + mid + low) > 0;
-
-    if (!daysCount || !people || (!hotelChecked && !hasRatio)) {
-      estimateBox.innerHTML = '<span class="be-label">即時預估行程總預算</span><p class="be-empty">選好人數、天數、酒店預算與餐飲比例後，這裡會自動估算</p>';
-      return;
-    }
-
-    var rooms = Math.ceil(people / 2);
-    var hotelTotal = (hotelPerNight && nightsCount) ? rooms * nightsCount * hotelPerNight : 0;
-
-    var perMealAvg = hasRatio ? (top * DINING_TIER_VND.top + mid * DINING_TIER_VND.mid + low * DINING_TIER_VND.low) / 100 : 0;
-    var diningTotal = perMealAvg * 2 * daysCount * people; // 假設每人每天2餐由我們安排
-
-    var total = hotelTotal + diningTotal;
-    var low2 = Math.round(total * 0.85 / 100000) * 100000;
-    var high2 = Math.round(total * 1.15 / 100000) * 100000;
-    var usdLow = (low2 * VND_TO_USD).toFixed(0);
-    var usdHigh = (high2 * VND_TO_USD).toFixed(0);
-
-    var notes = [];
-    if (!hotelChecked) notes.push('尚未選擇酒店預算，此估算僅含餐飲');
-    else if (hotelChecked.value.indexOf('尚無概念') !== -1) notes.push('酒店預算選擇「尚無概念」，此估算僅含餐飲');
-    if (!hasRatio) notes.push('尚未填寫餐飲比例，此估算僅含酒店');
-    notes.push('房間數以雙人房估算（' + rooms + '間），餐飲以每人每天2餐估算');
-
-    estimateBox.innerHTML =
-      '<span class="be-label">即時預估行程總預算（不含機票／簽證／包車等其他項目）</span>' +
-      '<div class="be-range">' + low2.toLocaleString('en-US') + ' – ' + high2.toLocaleString('en-US') + ' ₫</div>' +
-      '<div class="be-range-usd">約 US$' + Number(usdLow).toLocaleString('en-US') + ' – US$' + Number(usdHigh).toLocaleString('en-US') + '</div>' +
-      '<div class="be-note">' + notes.join('；') + '。實際報價將由團隊依完整需求確認後提供，此數字僅供您先有個底。</div>';
-  }
-
-  // ===== 機場選單（沿用快速通關的機場資料，資料庫連不上時用保底清單） =====
-  var arriveAirportSel = document.getElementById('it-arrive-airport');
-  var departAirportSel = document.getElementById('it-depart-airport');
-  ['it-days', 'it-adults', 'it-children', 'it-seniors'].forEach(function (id) {
-    document.getElementById(id).addEventListener('input', updateBudgetEstimate);
-    document.getElementById(id).addEventListener('change', updateBudgetEstimate);
-  });
-
-  var FALLBACK_AIRPORT_NAMES = [
-    '河內內排機場', '胡志明新山一機場', '峴港機場', '金蘭機場（芽莊）', '富國島機場',
-    '海防吉埠機場', '順化富牌機場', '大叻蓮香機場', '芹苴機場', '雲屯機場（下龍）',
-    '榮市機場', '朱萊機場（廣南）', '波萊古機場', '邦美蜀機場', '歸仁機場',
-    '綏和機場', '崑島機場', '迪石機場', '洞海機場', '奠邊府機場'
-  ];
-  function fillAirportOptions(names) {
-    var html = '<option value="">請選擇或稍後於備註說明</option>' + names.map(function (n) {
-      return '<option value="' + n + '">' + n + '</option>';
-    }).join('');
-    arriveAirportSel.innerHTML = html;
-    departAirportSel.innerHTML = html;
-  }
-  if (typeof FIREBASE_READY === 'undefined' || !FIREBASE_READY) {
-    fillAirportOptions(FALLBACK_AIRPORT_NAMES);
-  } else {
-    db.collection('fastTrackServices').get().then(function (snap) {
-      var opts = [];
-      snap.forEach(function (doc) { var d = doc.data(); opts.push({ name: d.nameHant, order: d.order || 0 }); });
-      if (opts.length) {
-        opts.sort(function (a, b) { return a.order - b.order; });
-        fillAirportOptions(opts.map(function (o) { return o.name; }));
-      } else {
-        fillAirportOptions(FALLBACK_AIRPORT_NAMES);
-      }
-    }).catch(function () { fillAirportOptions(FALLBACK_AIRPORT_NAMES); });
-  }
-
-  // ===== 送出後：多平台聯絡面板（跟快速通關/包車同一套邏輯） =====
-  var WHATSAPP_NUMBER = '85268746147';
-  function whatsappLink(text) {
-    if (!WHATSAPP_NUMBER || WHATSAPP_NUMBER.indexOf('PASTE_') === 0) { return 'https://wa.me/qr/O264YVQPDFH4G1'; }
-    return 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(text);
-  }
-  function renderContactPanel(summary) {
-    var esc = summary.replace(/'/g, "\\'").replace(/\n/g, '\\n');
-    return (
-      '<div class="contact-panel-inline">' +
-        '<p class="cpi-title">選一個平台，把這筆需求直接送給我們：</p>' +
-        '<div class="cpi-buttons">' +
-          '<a class="qcb-btn" target="_blank" rel="noopener" href="' + whatsappLink(summary) + '">WhatsApp（已自動帶入內容）</a>' +
-          '<a class="qcb-btn" target="_blank" rel="noopener" href="https://zalo.me/84975898625">Zalo</a>' +
-          '<a class="qcb-btn" target="_blank" rel="noopener" href="https://line.me/ti/p/tg6LUFsHGD">LINE</a>' +
-          '<a class="qcb-btn" target="_blank" rel="noopener" href="https://work.weixin.qq.com/kfid/kfcf51e145c6ff71335">WeChat</a>' +
-          '<a class="qcb-btn" target="_blank" rel="noopener" href="https://m.me/61592091476467">Messenger</a>' +
-        '</div>' +
-        '<button type="button" class="btn-ghost" id="it-copy-btn" style="margin-top:12px" data-text="' + esc + '">📋 複製需求內容（LINE／Zalo／WeChat／Messenger請貼上後發送）</button>' +
-      '</div>'
-    );
-  }
-  function bindItCopyButton() {
-    var btn = document.getElementById('it-copy-btn');
-    if (!btn) return;
-    btn.addEventListener('click', function () {
-      var text = btn.dataset.text.replace(/\\n/g, '\n').replace(/\\'/g, "'");
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(text).then(function () { btn.textContent = '✓ 已複製，打開對話框貼上發送即可'; });
-      } else { alert(text); }
-    });
-  }
-  function buildItinerarySummary(data, reqId) {
-    return [
-      '您好，我想預約定制行程諮詢。',
-      '需求編號：' + reqId,
-      '天數：' + (data.days || '未填'),
-      '出行目的：' + (data.purposes.length ? data.purposes.join('、') : '未填'),
-      '人數：成人' + (data.adults || '未填') + '／兒童' + (data.children || '0') + '／長輩' + (data.seniors || '0'),
-      '意向區域：' + (data.regions.length ? data.regions.join('、') : '未填')
-    ].join('\n');
-  }
-
-  // ===== 送出表單 =====
-  var submitBtn = document.getElementById('it-submit-btn');
-  var resultBox = document.getElementById('it-result');
-
-  submitBtn.addEventListener('click', function () {
-    var contact = document.getElementById('it-contact').value.trim();
-    if (!contact) { alert('請填寫聯絡帳號或號碼，方便我們主動與您聯繫報價'); document.getElementById('it-contact').focus(); return; }
-
-    var contactMethod = document.getElementById('it-contact-method').value;
-    var reqId = genRequestId('TR');
-
-    var data = {
-      requestId: reqId,
-      arriveNotBooked: document.getElementById('it-arrive-not-booked').checked,
-      arriveDate: document.getElementById('it-arrive-date').value,
-      arriveTime: document.getElementById('it-arrive-time').value,
-      arriveAirport: arriveAirportSel.value,
-      arriveMonth: document.getElementById('it-arrive-month').value,
-      departNotBooked: document.getElementById('it-depart-not-booked').checked,
-      departDate: document.getElementById('it-depart-date').value,
-      departTime: document.getElementById('it-depart-time').value,
-      departAirport: departAirportSel.value,
-      departMonth: document.getElementById('it-depart-month').value,
-      days: document.getElementById('it-days').value,
-      purposes: tagState.purpose || [],
-      hotelBudget: (form.querySelector('input[name="hotelBudget"]:checked') || {}).value || '',
-      diningRatio: {
-        top: document.getElementById('it-ratio-top').value || '',
-        mid: document.getElementById('it-ratio-mid').value || '',
-        low: document.getElementById('it-ratio-low').value || ''
-      },
-      adults: document.getElementById('it-adults').value.trim(),
-      children: document.getElementById('it-children').value.trim(),
-      seniors: document.getElementById('it-seniors').value.trim(),
-      nationality: document.getElementById('it-nationality').value.trim(),
-      luggage: document.getElementById('it-luggage').value.trim(),
-      specialLuggage: document.getElementById('it-special-luggage').value.trim(),
-      languages: tagState.languages || [],
-      regions: tagState.regions || [],
-      pace: (tagState.pace || [])[0] || '',
-      addons: tagState.addons || [],
-      dietary: tagState.dietary || [],
-      dietaryNote: document.getElementById('it-dietary-note').value.trim(),
-      special: tagState.special || [],
-      invoice: (tagState.invoice || [])[0] || '',
-      note: document.getElementById('it-note').value.trim(),
-      contactMethod: contactMethod,
-      contact: contactMethod + '：' + contact,
-      status: '待報價',
-      lang: 'zh-Hant',
-      createdAt: firebase.firestore.FieldValue.serverTimestamp()
-    };
-
-    var summary = buildItinerarySummary(data, reqId);
-    submitBtn.disabled = true;
-
-    function showResult() {
-      resultBox.innerHTML =
-        '<div class="request-id-box">' +
-        '<div class="id">' + reqId + '</div>' +
-        '<div class="hint">已收到您的定制需求，透過表單送出將於24小時內回覆；若想更快，歡迎直接私訊右下角客服，1–2小時內回覆。</div>' +
-        '</div>' + renderContactPanel(summary);
-      bindItCopyButton();
-      submitBtn.textContent = '✓ 已送出';
-    }
-
-    if (typeof FIREBASE_READY === 'undefined' || !FIREBASE_READY) { showResult(); submitBtn.disabled = false; return; }
-
-    db.collection('itineraryRequests').add(data).then(showResult).catch(function (err) {
-      console.error(err);
-      // 就算存檔失敗，也不能讓客戶卡住聯繫不到我們——照樣顯示聯絡方式
-      showResult();
-    }).finally(function () { submitBtn.disabled = false; });
-  });
-})();
-</script>
+<script src="js/tailor-itinerary.js"></script>
 <script>
 (function () {
   function genRequestId(prefix) {
