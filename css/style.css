@@ -2113,7 +2113,7 @@ a.member-center-card:hover{border-color:var(--gold-dark);box-shadow:0 8px 22px r
   .faq-answer{padding:0 12px 14px;font-size:14.5px}
 }
 
-/* ===== 私人定制行程：靈感卡 + 三步點選 ===== */
+/* ===== 私人定制行程：靈感卡 + 四步點選 ===== */
 #itinerary{
   background:#f4efe6;
   overflow-x:clip;
@@ -2261,6 +2261,35 @@ a.member-center-card:hover{border-color:var(--gold-dark);box-shadow:0 8px 22px r
 .tailor-pills button[aria-pressed="true"]:hover{
   background:var(--accent);
   border-color:var(--accent);
+}
+.tailor-pills.is-check button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+}
+.tailor-pills.is-check button::before{
+  content:"";
+  box-sizing:border-box;
+  width:16px;
+  height:16px;
+  flex:0 0 16px;
+  border:1.5px solid currentColor;
+  border-radius:3px;
+  opacity:.72;
+}
+.tailor-pills.is-check button[aria-pressed="true"]::before{
+  content:"✓";
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border-color:var(--paper);
+  background:var(--paper);
+  color:var(--ink);
+  font-size:12px;
+  font-weight:700;
+  line-height:1;
+  opacity:1;
 }
 .tailor-hint{margin:8px 0 0;font-size:13px;color:var(--muted);line-height:1.6}
 .tailor-pax-tools{
