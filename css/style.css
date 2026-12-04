@@ -2349,7 +2349,7 @@ a.member-center-card:hover{border-color:var(--gold-dark);box-shadow:0 8px 22px r
 .tailor-summary h3{
   font-size:clamp(22px,3vw,30px);
   line-height:1.45;
-  margin:0 0 8px;
+  margin:0 0 16px;
   overflow-wrap:anywhere;
   text-wrap:pretty;
 }
@@ -2359,9 +2359,9 @@ a.member-center-card:hover{border-color:var(--gold-dark);box-shadow:0 8px 22px r
   font-size:18px;
   color:var(--muted);
 }
-.tailor-summary-lead{margin:0 0 16px;color:var(--muted);font-size:14px}
-.tailor-extra-flag{margin:-6px 0 14px;font-size:13px;color:var(--gold-dark)}
-.tailor-actions{display:flex;flex-wrap:wrap;gap:10px}
+.tailor-summary-lead{margin:0;color:var(--muted);font-size:12.5px;line-height:1.5}
+.tailor-extra-flag{margin:-8px 0 14px;font-size:13px;color:var(--gold-dark)}
+.tailor-actions{display:flex;flex-direction:column;align-items:stretch;gap:10px}
 .tailor-wa,.tailor-copy{
   appearance:none;
   display:inline-flex;
@@ -2372,7 +2372,7 @@ a.member-center-card:hover{border-color:var(--gold-dark);box-shadow:0 8px 22px r
   padding:12px 18px;
   font:inherit;
   font-size:15px;
-  line-height:1.45;
+  line-height:1.35;
   letter-spacing:.02em;
   text-align:center;
   cursor:pointer;
@@ -2380,15 +2380,20 @@ a.member-center-card:hover{border-color:var(--gold-dark);box-shadow:0 8px 22px r
   max-width:100%;
 }
 .tailor-wa{
-  flex:1 1 280px;
-  background:var(--ink);
+  width:100%;
+  min-width:0;
+  min-height:54px;
+  background:var(--accent);
   color:var(--paper);
-  border:1px solid var(--ink);
+  border:1px solid var(--accent);
+  font-weight:700;
+  font-size:16px;
 }
-.tailor-wa:hover{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+.tailor-wa:hover{background:var(--accent-deep);border-color:var(--accent-deep);color:var(--paper)}
 .tailor-wa img{width:18px;height:18px;flex-shrink:0}
+.tailor-wa-short{display:none}
 .tailor-copy{
-  flex:1 1 220px;
+  min-width:0;
   background:transparent;
   color:var(--ink);
   border:1px solid var(--line-strong);
@@ -2408,7 +2413,7 @@ a.member-center-card:hover{border-color:var(--gold-dark);box-shadow:0 8px 22px r
   border-bottom:1px solid rgba(107,98,85,.45);
 }
 .tailor-tweak:hover{color:var(--gold-dark);border-bottom-color:var(--gold-dark)}
-.tailor-mail{margin:8px 0 0;font-size:13px;color:var(--muted)}
+.tailor-mail{margin:22px 0 0;font-size:12px;line-height:1.5;color:var(--muted)}
 .tailor-mail a{border-bottom:1px solid rgba(107,98,85,.45)}
 .tailor-mail a:hover{color:var(--gold-dark);border-bottom-color:var(--gold-dark)}
 .tailor-sticky-wa{display:none}
@@ -2507,8 +2512,7 @@ a.member-center-card:hover{border-color:var(--gold-dark);box-shadow:0 8px 22px r
   .tailor-cards{grid-template-columns:1fr}
   .tailor-card img{height:200px}
   .tailor-grid{grid-template-columns:1fr}
-  .tailor-actions{flex-direction:column}
-  .tailor-wa,.tailor-copy{flex:0 0 auto;width:100%}
+  .tailor-wa,.tailor-copy{width:100%}
   .tailor-summary{padding:20px 16px 18px}
 }
 @media (max-width:768px){
@@ -2539,10 +2543,18 @@ a.member-center-card:hover{border-color:var(--gold-dark);box-shadow:0 8px 22px r
   }
   .tailor-sticky-wa:hover{background:var(--accent);color:var(--paper)}
   .tailor-sticky-wa img{width:18px;height:18px;flex-shrink:0}
-  body:has(.tailor-sticky-wa) .contact-widget{
-    bottom:calc(var(--tailor-bar-h) + 16px);
+  .tailor-sticky-wa.is-hidden{display:none}
+  body:has(.tailor-sticky-wa.is-hidden){
+    --tailor-bar-h:0px;
+    padding-bottom:0;
   }
+  body:has(.tailor-sticky-wa) .contact-widget{display:none}
   #tailor-summary,#tailor-picker{scroll-margin-bottom:calc(var(--tailor-bar-h, 56px) + 16px)}
+}
+@media (max-width:420px){
+  .tailor-wa-full{display:none}
+  .tailor-wa-short{display:inline}
+  .tailor-wa{font-size:15px;letter-spacing:0;padding:12px 14px;white-space:nowrap}
 }
 @media (prefers-reduced-motion:reduce){
   .tailor-card:hover{transform:none}
