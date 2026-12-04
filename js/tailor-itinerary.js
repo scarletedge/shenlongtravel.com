@@ -1,4 +1,4 @@
-/* 私人定制行程：靈感卡 + 三步點選。
+/* 私人定制行程：靈感卡 + 四步點選。
    不送出舊的五段表單。點 WhatsApp 或電郵時，順手把同一則需求寫進
    itineraryRequests（與舊表單同一集合），寫入失敗也不擋聯絡。
    WhatsApp：https://wa.me/85268746147
@@ -30,6 +30,18 @@
 
   function labels(group) {
     return buttons(group, true).map(function (btn) { return clean(btn.textContent); });
+  }
+
+  function serviceLabels() {
+    return buttons('services', true).map(function (btn) {
+      return clean(btn.getAttribute('data-short') || btn.textContent);
+    });
+  }
+
+  function servicesLine() {
+    var names = serviceLabels();
+    if (!names.length) return '';
+    return attr('data-services-label') + names.join('、');
   }
 
   function setGroup(group, values) {
@@ -70,6 +82,8 @@
     if (days) parts.push(days);
     if (pax) parts.push(pax);
     if (vibe.length) parts.push(vibe.join('、'));
+    var services = servicesLine();
+    if (services) parts.push(services);
     return parts.join(' · ');
   }
 
@@ -97,6 +111,8 @@
     if (days) picks.push(attr('data-days-label') + days);
     if (pax) picks.push(attr('data-pax-label') + pax);
     if (vibe.length) picks.push(attr('data-vibe-label') + vibe.join('、'));
+    var services = servicesLine();
+    if (services) picks.push(services);
     blocks.push(picks.length ? picks.join('\n') : attr('data-bare'));
     var extra = extraLines();
     if (extra.length) blocks.push(attr('data-extra-label') + '\n' + extra.join('\n'));
@@ -178,6 +194,7 @@
       setGroup('dest', (card.getAttribute('data-dest') || '').split(/\s+/));
       setGroup('days', [card.getAttribute('data-days') || '']);
       setGroup('vibe', (card.getAttribute('data-vibe') || '').split(/\s+/));
+      setGroup('services', (card.getAttribute('data-services') || '').split(/\s+/));
       render();
       var summary = document.getElementById('tailor-summary');
       if (!summary) return;
@@ -338,6 +355,7 @@
       days: daysLabel(),
       purposes: labels('vibe'),
       regions: labels('dest'),
+      services: serviceLabels(),
       adults: paxLabel(),
       children: '',
       seniors: '',

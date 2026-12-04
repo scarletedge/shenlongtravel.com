@@ -125,7 +125,7 @@
     <div class="sec-head">
       <span class="eyebrow">02 · Tailored Itinerary</span>
       <h2>私人定制行程——走出您的體面</h2>
-      <p>不必先填航班。點一張情境，或用下面三步點選目的地、天數與玩法，大約三十秒就能把方向傳給在地團隊。</p>
+      <p>不必先填航班。點一張情境，或用下面四步點選目的地、天數、玩法與服務，大約三十秒就能把方向傳給在地團隊。</p>
     </div>
 
     <div class="tailor" id="tailor"
@@ -135,13 +135,14 @@
       data-days-label="天數："
       data-pax-label="同行："
       data-vibe-label="玩法："
+      data-services-label="需要服務："
       data-extra-label="航班與補充："
       data-arrive-label="抵達："
       data-depart-label="離境："
       data-note-label="備註："
       data-bare="還沒點選細節，請先幫我出幾個方向。"
       data-close="請依以上方向給我專屬行程建議。實際安排以客服確認為準，此訊息不含報價。"
-      data-empty="點選上方靈感或三步，這裡會即時組成您的需求"
+      data-empty="點選上方靈感或四步，這裡會即時組成您的需求"
       data-applied="已套用，可再調整"
       data-days-hint="這張靈感是 {card}，已先對到最接近的「{pill}」。想改天數，直接再點。"
       data-mail-subject="越南私人定制行程諮詢"
@@ -157,7 +158,7 @@
           <p>點一張，下面的目的地、天數與玩法會先填好，還能再改。</p>
         </div>
         <div class="tailor-cards">
-          <button type="button" class="tailor-card" data-scenario="phuquoc" data-title="富國島海島放空" data-dest="phuquoc" data-days="d56" data-days-label="4–5 天" data-vibe="relax car" aria-pressed="false">
+          <button type="button" class="tailor-card" data-scenario="phuquoc" data-title="富國島海島放空" data-dest="phuquoc" data-days="d56" data-days-label="4–5 天" data-vibe="relax car" data-services="car" aria-pressed="false">
             <img src="images/cities/phuquoc.jpg" alt="" width="640" height="400" decoding="async">
             <span class="tailor-card-body">
               <span class="tailor-badge">海島放空</span>
@@ -187,7 +188,7 @@
               <span class="tailor-cue" data-cue="就想這樣玩">就想這樣玩</span>
             </span>
           </button>
-          <button type="button" class="tailor-card" data-scenario="business" data-title="商務考察＋專屬包車" data-dest="hcmc hanoi" data-days="d34" data-days-label="3–5 天" data-vibe="biz car" aria-pressed="false">
+          <button type="button" class="tailor-card" data-scenario="business" data-title="商務考察＋專屬包車" data-dest="hcmc hanoi" data-days="d34" data-days-label="3–5 天" data-vibe="biz car" data-services="car" aria-pressed="false">
             <img src="images/cities/hcmc.jpg" alt="" width="640" height="400" decoding="async">
             <span class="tailor-card-body">
               <span class="tailor-badge">商務包車</span>
@@ -202,8 +203,8 @@
 
       <div class="tailor-block" id="tailor-picker">
         <div class="tailor-kicker">
-          <span class="eyebrow">Three taps</span>
-          <h3>3 步點選，30 秒組出專屬行程</h3>
+          <span class="eyebrow">Four taps</span>
+          <h3>4 步點選，30 秒組出專屬行程</h3>
           <p>全程點選即可，沒有必填的文字欄。</p>
         </div>
         <div class="tailor-fields">
@@ -259,13 +260,22 @@
               <button type="button" data-value="car" aria-pressed="false">全程私人包車</button>
             </div>
           </fieldset>
+
+          <fieldset class="tailor-field">
+            <legend>Step 4 · 需要哪些服務？<span>可複選</span></legend>
+            <div class="tailor-pills is-check" data-group="services" data-multi="true">
+              <button type="button" data-value="guide" data-short="導遊" aria-pressed="false">需要導遊</button>
+              <button type="button" data-value="car" data-short="包車" aria-pressed="false">需要包車</button>
+              <button type="button" data-value="flight" data-short="代訂機票" aria-pressed="false">需要幫訂機票</button>
+            </div>
+          </fieldset>
         </div>
       </div>
 
       <div class="tailor-summary" id="tailor-summary" tabindex="-1">
         <span class="eyebrow">Live brief</span>
         <p class="tailor-inspo" id="tailor-inspo" hidden></p>
-        <h3 id="tailor-summary-line" class="is-empty" aria-live="polite">點選上方靈感或三步，這裡會即時組成您的需求</h3>
+        <h3 id="tailor-summary-line" class="is-empty" aria-live="polite">點選上方靈感或四步，這裡會即時組成您的需求</h3>
         <p class="tailor-summary-lead">不用填完也能送出。團隊收到後再跟您確認細節，這則訊息不含報價。</p>
         <p class="tailor-extra-flag" id="tailor-extra-flag" hidden>航班或備註會一併帶進訊息。</p>
         <div class="tailor-actions">
