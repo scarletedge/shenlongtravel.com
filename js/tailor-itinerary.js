@@ -1,4 +1,7 @@
 /* 私人定制行程：靈感卡 + 四步點選。
+   點一張靈感卡會套用選項，並捲到完成的摘要，可以直接傳 WhatsApp。
+   手機底部的 WhatsApp 列跟摘要按鈕共用同一則預填訊息；什麼都沒選時改送較短的既有詢問句。
+   兩顆 WhatsApp 都走 saveLead，同一則內容不會連寫兩筆。
    不送出舊的五段表單。點 WhatsApp 或電郵時，順手把同一則需求寫進
    itineraryRequests（與舊表單同一集合），寫入失敗也不擋聯絡。
    WhatsApp：https://wa.me/85268746147
@@ -120,6 +123,72 @@
     return blocks.filter(Boolean).join('\n\n');
   }
 
+  function hasPick() {
+    if (activeCard()) return true;
+    if (state.exactPax != null) return true;
+    if (labels('dest').length || labels('days').length || labels('pax').length || labels('vibe').length || serviceLabels().length) return true;
+    return extraLines().length > 0;
+  }
+
+  function genericInquiry() {
+    return [attr('data-hello'), attr('data-bare')].filter(Boolean).join('\n\n');
+  }
+
+  function waUrl(el, text) {
+    var base = (el && el.getAttribute('data-base')) || 'https://wa.me/85268746147';
+    return base + '?text=' + encodeURIComponent(text);
+  }
+
+  function reducedMotion() {
+    return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+
+  function stickyBarHeight() {
+    var bar = document.getElementById('tailor-sticky-wa');
+    if (!bar) return 0;
+    var style = window.getComputedStyle(bar);
+    if (style.display === 'none' || style.visibility === 'hidden') return 0;
+    return bar.getBoundingClientRect().height || 0;
+  }
+
+  function visibleBottom() {
+    var limit = window.innerHeight - stickyBarHeight() - 8;
+    var widget = document.querySelector('.contact-widget');
+    if (!widget) return limit;
+    var style = window.getComputedStyle(widget);
+    if (style.display === 'none' || style.visibility === 'hidden') return limit;
+    var top = widget.getBoundingClientRect().top;
+    if (top > 0 && top < limit) limit = top - 8;
+    return limit;
+  }
+
+  function scrollToEl(el) {
+    if (!el) return;
+    var header = 88;
+    var rect = el.getBoundingClientRect();
+    var top = window.scrollY + rect.top - header;
+    window.scrollTo({ top: Math.max(0, top), behavior: reducedMotion() ? 'auto' : 'smooth' });
+  }
+
+  function revealSummary() {
+    var summary = document.getElementById('tailor-summary');
+    if (!summary) return;
+    var tail = document.getElementById('tailor-tweak') || summary.querySelector('.tailor-actions');
+    var header = 88;
+    var limit = visibleBottom();
+    var available = limit - header;
+    var height = summary.getBoundingClientRect().height;
+    var behavior = reducedMotion() ? 'auto' : 'smooth';
+    if (tail && height > available) {
+      var rect = tail.getBoundingClientRect();
+      var top = window.scrollY + rect.bottom - limit;
+      window.scrollTo({ top: Math.max(0, top), behavior: behavior });
+    } else {
+      scrollToEl(summary);
+    }
+    summary.focus({ preventScroll: true });
+  }
+
   function render() {
     var line = document.getElementById('tailor-summary-line');
     var summary = summaryLine();
@@ -172,11 +241,13 @@
     if (plus) plus.disabled = state.exactPax === 30;
 
     var text = buildMessage();
+    var picked = hasPick();
+    var summaryBox = document.getElementById('tailor-summary');
+    if (summaryBox) summaryBox.classList.toggle('is-ready', picked);
     var wa = document.getElementById('tailor-wa');
-    if (wa) {
-      var base = wa.getAttribute('data-base') || 'https://wa.me/85268746147';
-      wa.href = base + '?text=' + encodeURIComponent(text);
-    }
+    if (wa) wa.href = waUrl(wa, text);
+    var sticky = document.getElementById('tailor-sticky-wa');
+    if (sticky) sticky.href = waUrl(sticky, picked ? text : genericInquiry());
     var mail = document.getElementById('tailor-mail');
     if (mail) {
       var email = mail.getAttribute('data-email') || 'vietnam@shenlongtravel.com';
@@ -196,11 +267,7 @@
       setGroup('vibe', (card.getAttribute('data-vibe') || '').split(/\s+/));
       setGroup('services', (card.getAttribute('data-services') || '').split(/\s+/));
       render();
-      var summary = document.getElementById('tailor-summary');
-      if (!summary) return;
-      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      summary.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-      summary.focus({ preventScroll: true });
+      revealSummary();
     });
   });
 
@@ -383,10 +450,25 @@
     });
   }
 
+  function onWhatsAppClick() { saveLead('whatsapp'); }
+
   var waLink = document.getElementById('tailor-wa');
+  var stickyLink = document.getElementById('tailor-sticky-wa');
   var mailLink = document.getElementById('tailor-mail');
-  if (waLink) waLink.addEventListener('click', function () { saveLead('whatsapp'); });
+  if (waLink) waLink.addEventListener('click', onWhatsAppClick);
+  if (stickyLink) stickyLink.addEventListener('click', onWhatsAppClick);
   if (mailLink) mailLink.addEventListener('click', function () { saveLead('email'); });
+
+  var tweakLink = document.getElementById('tailor-tweak');
+  if (tweakLink) {
+    tweakLink.addEventListener('click', function (event) {
+      var picker = document.getElementById('tailor-picker');
+      if (!picker) return;
+      event.preventDefault();
+      scrollToEl(picker);
+      picker.focus({ preventScroll: true });
+    });
+  }
 
   function fillAirports(names) {
     ['tailor-arrive-airport', 'tailor-depart-airport'].forEach(function (id) {
