@@ -1791,7 +1791,8 @@ a.member-center-card:hover{border-color:var(--gold-dark);box-shadow:0 8px 22px r
 @media print{
   @page{size:A4;margin:14mm}
   body > header,footer,.breadcrumb,.contact-widget,.lang-banner,.itinerary-index,
-  .bg-watermark,.bg-bagua,.menu-toggle{display:none !important}
+  .bg-watermark,.bg-bagua,.menu-toggle,.tailor-sticky-wa{display:none !important}
+  body:has(.tailor-sticky-wa){padding-bottom:0 !important}
   body{background:#fff;color:#211C15}
   .hero.itinerary-hero{padding:0 0 16px;border:0}
   .itinerary-print-brand{
@@ -2325,6 +2326,7 @@ a.member-center-card:hover{border-color:var(--gold-dark);box-shadow:0 8px 22px r
   font-size:15px;
   font-variant-numeric:tabular-nums;
 }
+#tailor-picker{scroll-margin-top:88px}
 .tailor-summary{
   margin-top:28px;
   background:var(--paper);
@@ -2332,6 +2334,10 @@ a.member-center-card:hover{border-color:var(--gold-dark);box-shadow:0 8px 22px r
   padding:26px 24px 22px;
   scroll-margin-top:88px;
   box-shadow:0 16px 40px rgba(33,28,21,.05);
+}
+.tailor-summary.is-ready{
+  border-color:var(--accent);
+  box-shadow:0 0 0 1px var(--accent), 0 16px 40px rgba(162,59,46,.1);
 }
 .tailor-summary .eyebrow{margin-bottom:8px}
 .tailor-inspo{
@@ -2395,9 +2401,17 @@ a.member-center-card:hover{border-color:var(--gold-dark);box-shadow:0 8px 22px r
   font-size:13px;
   color:var(--jade);
 }
+.tailor-tweak-row{margin:12px 0 0}
+.tailor-tweak{
+  font-size:13px;
+  color:var(--muted);
+  border-bottom:1px solid rgba(107,98,85,.45);
+}
+.tailor-tweak:hover{color:var(--gold-dark);border-bottom-color:var(--gold-dark)}
 .tailor-mail{margin:8px 0 0;font-size:13px;color:var(--muted)}
 .tailor-mail a{border-bottom:1px solid rgba(107,98,85,.45)}
 .tailor-mail a:hover{color:var(--gold-dark);border-bottom-color:var(--gold-dark)}
+.tailor-sticky-wa{display:none}
 .tailor-fallback{
   margin:10px 0 0;
   padding:12px 14px;
@@ -2494,8 +2508,41 @@ a.member-center-card:hover{border-color:var(--gold-dark);box-shadow:0 8px 22px r
   .tailor-card img{height:200px}
   .tailor-grid{grid-template-columns:1fr}
   .tailor-actions{flex-direction:column}
-  .tailor-wa,.tailor-copy{width:100%}
+  .tailor-wa,.tailor-copy{flex:0 0 auto;width:100%}
   .tailor-summary{padding:20px 16px 18px}
+}
+@media (max-width:768px){
+  body:has(.tailor-sticky-wa){
+    --tailor-bar-h:calc(56px + env(safe-area-inset-bottom, 0px));
+    padding-bottom:calc(var(--tailor-bar-h) + 20px);
+  }
+  .tailor-sticky-wa{
+    display:flex;
+    position:fixed;
+    left:0;
+    right:0;
+    bottom:0;
+    z-index:55;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    min-height:var(--tailor-bar-h, 56px);
+    padding:14px 18px calc(14px + env(safe-area-inset-bottom, 0px));
+    background:var(--ink);
+    color:var(--paper);
+    border-top:1px solid rgba(255,255,255,.12);
+    box-shadow:0 -8px 24px rgba(33,28,21,.16);
+    font-size:15px;
+    letter-spacing:.02em;
+    line-height:1.4;
+    text-align:center;
+  }
+  .tailor-sticky-wa:hover{background:var(--accent);color:var(--paper)}
+  .tailor-sticky-wa img{width:18px;height:18px;flex-shrink:0}
+  body:has(.tailor-sticky-wa) .contact-widget{
+    bottom:calc(var(--tailor-bar-h) + 16px);
+  }
+  #tailor-summary,#tailor-picker{scroll-margin-bottom:calc(var(--tailor-bar-h, 56px) + 16px)}
 }
 @media (prefers-reduced-motion:reduce){
   .tailor-card:hover{transform:none}
