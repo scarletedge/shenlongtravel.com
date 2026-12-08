@@ -531,6 +531,7 @@
         if (cu) {
           var img = document.createElement('img');
           img.src = cu; img.alt = titleEl.textContent; img.loading = 'lazy';
+          if (p.coverPosition === 'top') img.classList.add('is-cover-top');
           coverEl.appendChild(img);
         }
         Array.prototype.forEach.call(dotsEl.children, function (d, k) { d.classList.toggle('active', k === i); });
