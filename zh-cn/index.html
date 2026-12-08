@@ -514,7 +514,10 @@
       posts = posts.slice(0, 5);
       if (!posts.length) return;
 
+      var current = 0;
       function show(i) {
+        if (i < 0 || i >= posts.length) return;
+        current = i;
         var p = posts[i];
         card.href = safeUrl(p.url);
         titleEl.textContent = (isCn && p.titleSimp) ? p.titleSimp : p.title;
@@ -536,6 +539,46 @@
         dotsEl.appendChild(d);
       });
       show(0);
+
+      // 左右滑超過約 40px、且水平位移明顯大於垂直時才換則；到頭即停。直向捲動交給瀏覽器。
+      var swipe = { id: null, x: 0, y: 0 };
+      var suppressClickUntil = 0;
+      function swipeTouch(list) {
+        if (!list || swipe.id === null) return null;
+        for (var n = 0; n < list.length; n++) {
+          if (list[n].identifier === swipe.id) return list[n];
+        }
+        return null;
+      }
+      card.addEventListener('touchstart', function (e) {
+        if (swipe.id !== null || !e.changedTouches || !e.changedTouches.length) return;
+        var t = e.changedTouches[0];
+        swipe.id = t.identifier;
+        swipe.x = t.clientX;
+        swipe.y = t.clientY;
+      }, { passive: true });
+      card.addEventListener('touchend', function (e) {
+        var t = swipeTouch(e.changedTouches);
+        if (!t) return;
+        var dx = t.clientX - swipe.x;
+        var dy = t.clientY - swipe.y;
+        swipe.id = null;
+        if (Math.abs(dx) < 40 || Math.abs(dx) <= Math.abs(dy)) {
+          suppressClickUntil = 0;
+          return;
+        }
+        suppressClickUntil = Date.now() + 800;
+        show(dx < 0 ? current + 1 : current - 1);
+      }, { passive: true });
+      card.addEventListener('touchcancel', function (e) {
+        if (swipeTouch(e.changedTouches)) swipe.id = null;
+      }, { passive: true });
+      card.addEventListener('click', function (e) {
+        if (Date.now() >= suppressClickUntil) return;
+        suppressClickUntil = 0;
+        e.preventDefault();
+        e.stopPropagation();
+      }, true);
     })
     .catch(function () { /* 維持預設追蹤卡片 */ });
 })();
