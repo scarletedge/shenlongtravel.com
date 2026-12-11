@@ -129,19 +129,10 @@
     </div>
 
     <div class="tailor" id="tailor"
-      data-hello="您好，我想請升龍旅行社幫忙整理一趟越南私人定制行程方向（先諮詢，尚未付款）。"
-      data-inspo-label="靈感參考："
-      data-dest-label="想去："
-      data-days-label="天數："
-      data-pax-label="同行："
-      data-vibe-label="玩法："
-      data-services-label="需要服務："
-      data-extra-label="航班與補充："
       data-arrive-label="抵達："
       data-depart-label="離境："
       data-note-label="備註："
       data-bare="還沒點選細節，請先幫我出幾個方向。"
-      data-close="請依以上方向給我專屬行程建議。實際安排以客服確認為準，此訊息不含報價。"
       data-empty="點選上方靈感或四步，這裡會即時組成您的需求"
       data-applied="已套用，可再調整"
       data-days-hint="這張靈感是 {card}，已先對到最接近的「{pill}」。想改天數，直接再點。"
@@ -149,7 +140,21 @@
       data-contact="WhatsApp（官網一鍵諮詢，未留個人號碼）"
       data-email-contact="電郵 vietnam@shenlongtravel.com（訪客自行寄出）"
       data-pax-from="人"
-      data-person="位">
+      data-person="位"
+      data-greet="你好，"
+      data-i="我"
+      data-we="我們"
+      data-go="想去"
+      data-play="玩"
+      data-place="越南"
+      data-need="需要"
+      data-car-full="全程包車"
+      data-flight-only="想請你們幫訂機票"
+      data-flight-also="也想請你們幫訂機票"
+      data-days-open="天數還沒決定"
+      data-dest-open="目的地還沒決定，請你們推薦"
+      data-dest-also="其他地方也請你們推薦"
+      data-ask="想請你們推薦目的地">
 
       <div class="tailor-block">
         <div class="tailor-kicker">
@@ -252,11 +257,11 @@
           <fieldset class="tailor-field">
             <legend>Step 3 · 這次想怎麼玩？<span>可複選</span></legend>
             <div class="tailor-pills" data-group="vibe" data-multi="true">
-              <button type="button" data-value="relax" aria-pressed="false">輕鬆放空度假</button>
-              <button type="button" data-value="classic" aria-pressed="false">經典必去景點</button>
-              <button type="button" data-value="food" aria-pressed="false">美食與在地體驗</button>
-              <button type="button" data-value="family" aria-pressed="false">親子／長輩慢遊</button>
-              <button type="button" data-value="biz" aria-pressed="false">商務考察接待</button>
+              <button type="button" data-value="relax" data-brief="輕鬆放空" aria-pressed="false">輕鬆放空度假</button>
+              <button type="button" data-value="classic" data-brief="經典必去" aria-pressed="false">經典必去景點</button>
+              <button type="button" data-value="food" data-brief="美食與在地" aria-pressed="false">美食與在地體驗</button>
+              <button type="button" data-value="family" data-brief="親子、長輩慢遊" aria-pressed="false">親子／長輩慢遊</button>
+              <button type="button" data-value="biz" data-brief="商務考察" aria-pressed="false">商務考察接待</button>
               <button type="button" data-value="car" aria-pressed="false">全程私人包車</button>
             </div>
           </fieldset>
@@ -276,13 +281,14 @@
         <span class="eyebrow">Live brief</span>
         <p class="tailor-inspo" id="tailor-inspo" hidden></p>
         <h3 id="tailor-summary-line" class="is-empty" aria-live="polite">點選上方靈感或四步，這裡會即時組成您的需求</h3>
-        <p class="tailor-summary-lead">不用填完也能送出。團隊收到後再跟您確認細節，這則訊息不含報價。</p>
         <p class="tailor-extra-flag" id="tailor-extra-flag" hidden>航班或備註會一併帶進訊息。</p>
         <div class="tailor-actions">
           <a class="tailor-wa" id="tailor-wa" data-base="https://wa.me/85268746147" href="https://wa.me/85268746147" target="_blank" rel="noopener noreferrer">
             <img src="images/icons/whatsapp.svg" alt="" width="18" height="18">
-            一鍵傳 WhatsApp，免費拿專屬行程方向
+            <span class="tailor-wa-full">一鍵傳 WhatsApp，免費拿專屬行程方向</span>
+            <span class="tailor-wa-short">WhatsApp 免費拿行程方向</span>
           </a>
+          <p class="tailor-summary-lead">免費諮詢，不含報價，團隊會再跟您確認</p>
           <button type="button" class="tailor-copy" id="tailor-copy" data-done="已複製" data-fail="這次沒能複製，請再點一次，或選取下方文字。">複製需求（貼給微信／LINE）</button>
         </div>
         <p class="tailor-tweak-row"><a class="tailor-tweak" id="tailor-tweak" href="#tailor-picker">想微調？修改選項</a></p>

@@ -1,9 +1,10 @@
 /* 私人定制行程：靈感卡 + 四步點選。
-   點一張靈感卡會套用選項，並捲到完成的摘要，可以直接傳 WhatsApp。
-   手機底部的 WhatsApp 列跟摘要按鈕共用同一則預填訊息；什麼都沒選時改送較短的既有詢問句。
+   摘要是一句第一人稱的話。WhatsApp 預填與複製用同一句，前面只加短招呼。
+   玩法已經講到的服務（例如全程包車）只出現一次，不在服務裡再寫一遍。
+   手機寬度 <=768：摘要的 WhatsApp 在畫面裡時藏起底部列，離開畫面才顯示；
+   這一頁的圓形諮詢鈕在這個寬度隱藏。桌面不出現底部列。
    兩顆 WhatsApp 都走 saveLead，同一則內容不會連寫兩筆。
-   不送出舊的五段表單。點 WhatsApp 或電郵時，順手把同一則需求寫進
-   itineraryRequests（與舊表單同一集合），寫入失敗也不擋聯絡。
+   點 WhatsApp 或電郵時，把需求寫進 itineraryRequests，寫入失敗也不擋聯絡。
    WhatsApp：https://wa.me/85268746147
    電郵：vietnam@shenlongtravel.com
    文案放在頁面 data 屬性，繁體／簡體各寫各的。 */
@@ -41,12 +42,6 @@
     });
   }
 
-  function servicesLine() {
-    var names = serviceLabels();
-    if (!names.length) return '';
-    return attr('data-services-label') + names.join('、');
-  }
-
   function setGroup(group, values) {
     var allow = {};
     (values || []).forEach(function (item) { if (item) allow[item] = true; });
@@ -75,19 +70,111 @@
     return pill ? pill.split(from).join(to) : '';
   }
 
+  function destInfo() {
+    var places = [];
+    var unsure = false;
+    buttons('dest', true).forEach(function (btn) {
+      if (btn.getAttribute('data-value') === 'unsure') { unsure = true; return; }
+      var name = clean(btn.getAttribute('data-brief') || btn.textContent);
+      if (name) places.push(name);
+    });
+    return { places: places, unsure: unsure };
+  }
+
+  function daysAreUnset() {
+    var pill = buttons('days', true)[0];
+    if (!pill || pill.getAttribute('data-value') !== 'dunsure') return false;
+    if (activeCard() && !state.daysTouched) return false;
+    return true;
+  }
+
+  function carImpliedByStyle() {
+    return buttons('vibe', true).some(function (btn) {
+      return btn.getAttribute('data-value') === 'car';
+    });
+  }
+
+  function carShortName() {
+    var btn = root.querySelector('[data-group="services"] button[data-value="car"]');
+    if (!btn) return '包車';
+    return clean(btn.getAttribute('data-brief') || btn.getAttribute('data-short') || btn.textContent);
+  }
+
+  function vibeClause() {
+    return buttons('vibe', true).filter(function (btn) {
+      return btn.getAttribute('data-value') !== 'car';
+    }).map(function (btn) {
+      return clean(btn.getAttribute('data-brief') || btn.textContent);
+    }).filter(Boolean).join('、');
+  }
+
+  function serviceClause() {
+    var nouns = [];
+    var flight = false;
+    var wantCar = carImpliedByStyle();
+    buttons('services', true).forEach(function (btn) {
+      var value = btn.getAttribute('data-value');
+      if (value === 'flight') { flight = true; return; }
+      if (value === 'car') { wantCar = true; return; }
+      var name = clean(btn.getAttribute('data-brief') || btn.getAttribute('data-short') || btn.textContent);
+      if (name) nouns.push(name);
+    });
+    if (wantCar) {
+      nouns.push(carImpliedByStyle() ? (attr('data-car-full') || '全程包車') : carShortName());
+    }
+    if (!nouns.length) return flight ? (attr('data-flight-only') || '') : '';
+    var clause = (attr('data-need') || '需要') + nouns.join('、');
+    if (flight) clause += '，' + (attr('data-flight-also') || '');
+    return clause;
+  }
+
   function summaryLine() {
-    var parts = [];
-    var dest = labels('dest');
-    var days = daysLabel();
+    var dest = destInfo();
+    var unsetDays = daysAreUnset();
+    var days = unsetDays ? '' : daysLabel();
     var pax = paxLabel();
-    var vibe = labels('vibe');
-    if (dest.length) parts.push(dest.join('、'));
-    if (days) parts.push(days);
-    if (pax) parts.push(pax);
-    if (vibe.length) parts.push(vibe.join('、'));
-    var services = servicesLine();
-    if (services) parts.push(services);
-    return parts.join(' · ');
+    var vibe = vibeClause();
+    var services = serviceClause();
+    if (!dest.places.length && !dest.unsure && !days && !unsetDays && !pax && !vibe && !services) return '';
+
+    var who = pax ? ((attr('data-we') || '我們') + ' ' + pax) : (attr('data-i') || '我');
+    var go = attr('data-go') || '想去';
+    var play = attr('data-play') || '玩';
+    var chunks = [];
+
+    if (dest.places.length) {
+      var head = who + go + dest.places.join('、');
+      if (days) head += play + ' ' + days;
+      chunks.push(head);
+      if (dest.unsure) chunks.push(attr('data-dest-also'));
+    } else if (dest.unsure) {
+      if (days) {
+        chunks.push(who + play + ' ' + days);
+        chunks.push(attr('data-dest-open'));
+      } else {
+        chunks.push(who + (attr('data-ask') || ''));
+      }
+    } else {
+      var fallback = who + go + (attr('data-place') || '');
+      if (days) fallback += play + ' ' + days;
+      chunks.push(fallback);
+    }
+
+    if (unsetDays) chunks.push(attr('data-days-open'));
+    if (vibe) chunks.push(vibe);
+    if (services) chunks.push(services);
+    return chunks.filter(Boolean).join('，') + '。';
+  }
+
+  function titleRepeatsDestination(title) {
+    if (!title) return false;
+    return destInfo().places.some(function (name) {
+      if (title.indexOf(name) !== -1) return true;
+      return name.split('・').some(function (part) {
+        part = clean(part);
+        return part.length >= 2 && title.indexOf(part) !== -1;
+      });
+    });
   }
 
   function extraLines() {
@@ -101,26 +188,19 @@
     return lines;
   }
 
+  function withStop(text) {
+    text = clean(text);
+    if (!text) return '';
+    return /[。！？.!?]$/.test(text) ? text : text + '。';
+  }
+
   function buildMessage() {
-    var blocks = [attr('data-hello')];
-    var picks = [];
-    var card = activeCard();
-    var days = daysLabel();
-    var pax = paxLabel();
-    var dest = labels('dest');
-    var vibe = labels('vibe');
-    if (card) picks.push(attr('data-inspo-label') + (card.getAttribute('data-title') || ''));
-    if (dest.length) picks.push(attr('data-dest-label') + dest.join('、'));
-    if (days) picks.push(attr('data-days-label') + days);
-    if (pax) picks.push(attr('data-pax-label') + pax);
-    if (vibe.length) picks.push(attr('data-vibe-label') + vibe.join('、'));
-    var services = servicesLine();
-    if (services) picks.push(services);
-    blocks.push(picks.length ? picks.join('\n') : attr('data-bare'));
+    var greet = attr('data-greet') || '你好，';
+    var sentence = summaryLine();
+    var core = sentence ? (greet + sentence) : (greet + withStop(attr('data-bare')));
     var extra = extraLines();
-    if (extra.length) blocks.push(attr('data-extra-label') + '\n' + extra.join('\n'));
-    blocks.push(attr('data-close'));
-    return blocks.filter(Boolean).join('\n\n');
+    if (extra.length) core += '\n\n' + extra.join('\n');
+    return core;
   }
 
   function hasPick() {
@@ -131,7 +211,8 @@
   }
 
   function genericInquiry() {
-    return [attr('data-hello'), attr('data-bare')].filter(Boolean).join('\n\n');
+    var greet = attr('data-greet') || '你好，';
+    return greet + withStop(attr('data-bare'));
   }
 
   function waUrl(el, text) {
@@ -200,9 +281,10 @@
     var inspo = document.getElementById('tailor-inspo');
     var card = activeCard();
     if (inspo) {
-      if (card) {
+      var title = card ? (card.getAttribute('data-title') || '') : '';
+      if (title && !titleRepeatsDestination(title)) {
         inspo.hidden = false;
-        inspo.textContent = card.getAttribute('data-title') || '';
+        inspo.textContent = title;
       } else {
         inspo.hidden = true;
         inspo.textContent = '';
@@ -439,6 +521,7 @@
       departMonth: '',
       note: [summaryLine(), val('tailor-note')].filter(Boolean).join('\n'),
       summary: text,
+      briefText: summaryLine(),
       contactMethod: channel === 'email' ? 'Email' : 'WhatsApp',
       contact: channel === 'email' ? attr('data-email-contact') : attr('data-contact'),
       status: '待報價',
@@ -501,5 +584,25 @@
     }).catch(function () {});
   }
 
+  function bindOneWhatsApp() {
+    var wa = document.getElementById('tailor-wa');
+    var sticky = document.getElementById('tailor-sticky-wa');
+    if (!wa || !sticky || !('IntersectionObserver' in window)) return;
+    var mobileQuery = window.matchMedia('(max-width: 768px)');
+    var inView = false;
+    function apply() {
+      sticky.classList.toggle('is-hidden', !!(mobileQuery.matches && inView));
+    }
+    var observer = new IntersectionObserver(function (entries) {
+      inView = entries.some(function (entry) { return entry.isIntersecting; });
+      apply();
+    }, { threshold: 0 });
+    observer.observe(wa);
+    if (mobileQuery.addEventListener) mobileQuery.addEventListener('change', apply);
+    else if (mobileQuery.addListener) mobileQuery.addListener(apply);
+    apply();
+  }
+
+  bindOneWhatsApp();
   render();
 })();
