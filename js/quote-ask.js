@@ -5,8 +5,11 @@
 
   var label = btn.textContent;
   var done = btn.getAttribute('data-done') || '已複製！';
-  var text = btn.getAttribute('data-template') || '';
   var timer = 0;
+
+  function currentText() {
+    return btn.getAttribute('data-template') || '';
+  }
 
   function flash() {
     btn.classList.add('is-done');
@@ -40,6 +43,7 @@
   }
 
   btn.addEventListener('click', function () {
+    var text = currentText();
     try {
       if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
         navigator.clipboard.writeText(text).then(function () {

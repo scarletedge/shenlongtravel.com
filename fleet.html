@@ -126,6 +126,38 @@
   </div>
 </div>
 
+<div class="fleet-inquiry-band" id="fleet-inquiry-bar">
+  <div class="wrap">
+    <div class="fleet-inquiry-bar" role="group" aria-labelledby="fleet-inquiry-title">
+      <p class="fleet-inquiry-bar-title" id="fleet-inquiry-title">城市、人數、日期</p>
+      <p class="fleet-inquiry-bar-note">選填。填好後可到頁底詢價。</p>
+      <div class="fleet-inquiry-fields">
+        <div class="field">
+          <label for="fleet-inquiry-city">城市</label>
+          <select id="fleet-inquiry-city">
+            <option value="">請選擇</option>
+            <option value="danang">峴港</option>
+            <option value="hanoi">河內</option>
+            <option value="hcmc">胡志明</option>
+            <option value="nhatrang">芽莊</option>
+            <option value="phuquoc">富國島</option>
+            <option value="dalat">大叻</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fleet-inquiry-pax">人數</label>
+          <input type="number" id="fleet-inquiry-pax" inputmode="numeric" min="1" max="199" step="1" placeholder="人數" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="fleet-inquiry-date">日期</label>
+          <input type="date" id="fleet-inquiry-date" autocomplete="off">
+        </div>
+        <button type="button" class="fleet-inquiry-go" id="fleet-inquiry-go">前往詢價</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <section id="city-section">
   <div class="wrap">
     <div class="city-select-head">
@@ -559,6 +591,7 @@
 <script src="js/widget.js"></script>
 <script src="js/quote-ask.js"></script>
 <script src="js/fleet-pax.js"></script>
+<script src="js/fleet-inquiry-bar.js"></script>
 <script>
 (function () {
   // ===== 先選城市，再選車：選取城市（可取消）→ 寫入網址與 localStorage → 車型連結自動帶城市 =====
