@@ -1148,6 +1148,66 @@ button.city-card-v2{font:inherit;background:none;appearance:none;-webkit-appeara
   .pax-clear{margin-left:0}
 }
 
+/* ===== 包車列表：頁頂城市／人數／日期詢價列 ===== */
+.fleet-inquiry-band{padding:20px 0 4px;background:var(--paper)}
+.fleet-inquiry-bar{
+  padding:18px 20px 16px;
+  background:var(--paper-alt);
+  border:1px solid var(--line);
+  border-top:3px solid var(--gold);
+  border-radius:var(--radius);
+  min-width:0;
+}
+.fleet-inquiry-bar-title{
+  font-family:var(--font-serif),serif;
+  font-weight:700;
+  font-size:clamp(18px,2.2vw,22px);
+  line-height:1.4;
+  margin:0 0 4px;
+}
+.fleet-inquiry-bar-note{margin:0 0 14px;font-size:13.5px;line-height:1.65;color:var(--muted)}
+.fleet-inquiry-fields{
+  display:grid;
+  grid-template-columns:minmax(0,1.2fr) minmax(0,.7fr) minmax(0,1fr) auto;
+  gap:12px 14px;
+  align-items:end;
+}
+.fleet-inquiry-fields .field{min-width:0}
+.fleet-inquiry-fields .field input,
+.fleet-inquiry-fields .field select{
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  min-height:44px;
+}
+.fleet-inquiry-go{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  font-family:inherit;
+  font-size:14px;
+  font-weight:700;
+  letter-spacing:.04em;
+  color:var(--paper);
+  background:var(--ink);
+  border:1px solid var(--ink);
+  border-radius:var(--radius);
+  padding:10px 16px;
+  min-height:44px;
+  cursor:pointer;
+  white-space:nowrap;
+}
+.fleet-inquiry-go:hover{background:var(--accent-deep);border-color:var(--accent-deep)}
+@media (max-width:860px){
+  .fleet-inquiry-fields{grid-template-columns:1fr 1fr}
+  .fleet-inquiry-go{grid-column:1 / -1;width:100%}
+}
+@media (max-width:540px){
+  .fleet-inquiry-band{padding:16px 0 0}
+  .fleet-inquiry-bar{padding:16px 14px 14px}
+  .fleet-inquiry-fields{grid-template-columns:1fr;gap:12px}
+}
+
 /* ===== 右下角聯絡浮窗：聯絡管道卡片（.sl-contact-*） ===== */
 .contact-panel.sl-contact-panel{
   width:360px;max-width:calc(100vw - 32px);box-sizing:border-box;
