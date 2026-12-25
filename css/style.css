@@ -2572,3 +2572,71 @@ a.member-center-card:hover{border-color:var(--gold-dark);box-shadow:0 8px 22px r
     line-height:1.28;
   }
 }
+
+
+/* ===== 简中预览：仅 html[lang="zh-Hans"] 生效，繁体页不受影响 ===== */
+html[lang="zh-Hans"] .widget-toggle{
+  width:auto;
+  min-width:56px;
+  height:56px;
+  padding:0 16px 0 14px;
+  border-radius:28px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+}
+html[lang="zh-Hans"] .widget-toggle-label{
+  font-size:14px;
+  font-weight:700;
+  letter-spacing:.08em;
+  line-height:1;
+  white-space:nowrap;
+}
+
+/* 简中首页第一屏服务图：类名只出现在 zh-cn/index.html */
+.hc-hero-with-photos{max-width:920px}
+.hc-service-photos{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+  margin-top:28px;
+  max-width:560px;
+}
+.hc-service-photo{
+  position:relative;
+  display:block;
+  overflow:hidden;
+  border-radius:6px;
+  border:1px solid rgba(247,244,236,.22);
+  background:#2a241c;
+  color:var(--paper);
+}
+.hc-service-photo img{
+  width:100%;
+  height:88px;
+  object-fit:cover;
+  display:block;
+}
+.hc-service-photo span{
+  position:absolute;
+  left:8px;
+  bottom:8px;
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.04em;
+  color:var(--paper);
+  background:rgba(33,28,21,.72);
+  padding:2px 8px;
+  border-radius:2px;
+}
+.zhcn-home-shortcuts{padding:36px 0 8px}
+.zhcn-home-shortcuts .hdb-bottom{margin-top:0}
+@media (max-width:700px){
+  .hc-service-photos{gap:8px;margin-top:22px;max-width:none}
+  .hc-service-photo img{height:70px}
+  .hc-service-photo span{font-size:12px;left:6px;bottom:6px;padding:2px 6px}
+  /* 第一屏加图后轮播变高，箭头改到底部，避免压到说明文字。只作用于简中首页。 */
+  .zhcn-home-carousel .hc-arrow{top:auto;bottom:16px;transform:none}
+  html[lang="zh-Hans"] .widget-toggle{height:52px;padding:0 14px 0 12px}
+}
